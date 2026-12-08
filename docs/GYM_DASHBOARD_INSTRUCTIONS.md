@@ -61,7 +61,7 @@ The primary lifting data source is the Hevy workout tracking app.
 | Triceps Extension (Cable) | Triceps Extension |
 | Lying Leg Curl (Machine) | Lying Leg Curl |
 | Hack Squat (Machine) | Hack Squat |
-| Leg Press (Machine) | Leg Press |
+| Leg Press (Machine) | Leg Press (GRAVEYARD until its next appearance - permanent in the new program from 08/12/2026, #154) |
 | Triceps Dip (Weighted) | Weighted Dips (GRAVEYARD from 12/09/2026) |
 | Lat Pulldown (Cable) | Lat Pulldown |
 | Romanian Deadlift (Barbell) | Romanian Deadlift |
@@ -80,6 +80,10 @@ The primary lifting data source is the Hevy workout tracking app.
 | Bicep Curl (Cable) | Bicep Curl (see note below - NOT the graveyard entry) |
 | Seated Shoulder Press (Machine) | Seated Shoulder Press (GRAVEYARD) |
 | T Bar Row | T Bar Row (GRAVEYARD - pending classification, promote on 2nd appearance) |
+| JM Press (Barbell) | JM Press (Smith machine - Hevy-side mislabel, see the row's notes) |
+| Incline Bench Press (Smith Machine) | Incline Bench Press (Smith) (GRAVEYARD - pending, promote on 2nd appearance; new program 08/12/2026) |
+| Preacher Curl (Dumbbell) | Preacher Curl (Dumbbell) (GRAVEYARD - pending, promote on 2nd appearance; NOT the barbell `Preacher Curl` - do not merge) |
+| GHD Weighted | GHD (GRAVEYARD - pending, promote on 2nd appearance; 0 kg = bodyweight) |
 
 Note: **`Bicep Curl (Cable)` maps to the active `Bicep Curl`, not to the graveyard entry of
 the same Hevy name.** Hevy has one cable bicep curl (template `ADA8623C`, 8 sessions). Two of
