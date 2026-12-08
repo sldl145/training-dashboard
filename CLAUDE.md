@@ -190,7 +190,9 @@ Hevy title or anything else - only his words "solo session" exempt it. Each "upd
 dashboard" session appends the date of every non-solo gym session to `PT_BANK.sessions`. Purchases: append `{date, added}` to
 `topUps`. If Pawel gives a recount that disagrees with the card, move the anchor to his
 number and date and empty `sessions` up to it - never fudge the derivation. The validator
-errors on a negative balance or a date on/before the anchor, and warns at 6 or fewer left.
+errors on a negative balance or a date on/before the anchor. The counter shows a run-out date at
+3/week, turns **amber below 20** and **red below 5** (Pawel, 08/12/2026); the validator warns below 20 -
+tell Pawel when it fires.
 Data track. The run-out projection (3/week, `PT_BANK_RATE`) is a derived figure: changing
 it is recalculation.
 

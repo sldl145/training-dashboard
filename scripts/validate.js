@@ -193,7 +193,7 @@ scans.forEach(s => {
   });
   const left = a.left - PT_BANK.sessions.length + PT_BANK.topUps.reduce((t, u) => t + (u.added || 0), 0);
   if (left < 0) errors.push(`PT_BANK: balance is ${left} - more sessions logged than paid for; check sessions/topUps with Pawel`);
-  if (left >= 0 && left <= 6) warnings.push(`PT_BANK: ${left} sessions left - tell Pawel`);
+  if (left >= 0 && left < 20) warnings.push(`PT_BANK: ${left} sessions left (amber below 20, red below 5) - tell Pawel`);
 }
 
 // ---- Numeric sanity: NaN/non-numeric values would silently break charts ----
