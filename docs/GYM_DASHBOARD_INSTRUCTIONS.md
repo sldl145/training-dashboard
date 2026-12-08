@@ -61,7 +61,7 @@ The primary lifting data source is the Hevy workout tracking app.
 | Triceps Extension (Cable) | Triceps Extension |
 | Lying Leg Curl (Machine) | Lying Leg Curl |
 | Hack Squat (Machine) | Hack Squat |
-| Leg Press (Machine) | Leg Press (GRAVEYARD until its next appearance - permanent in the new program from 08/12/2026, #154) |
+| Leg Press (Machine) | Leg Press (main charts again from 08/12/2026, #154 - permanent in the new program) |
 | Triceps Dip (Weighted) | Weighted Dips (GRAVEYARD from 12/09/2026) |
 | Lat Pulldown (Cable) | Lat Pulldown |
 | Romanian Deadlift (Barbell) | Romanian Deadlift (GRAVEYARD from 08/12/2026) |
@@ -81,9 +81,9 @@ The primary lifting data source is the Hevy workout tracking app.
 | Seated Shoulder Press (Machine) | Seated Shoulder Press (GRAVEYARD) |
 | T Bar Row | T Bar Row (GRAVEYARD - pending classification, promote on 2nd appearance) |
 | JM Press (Barbell) | JM Press (Smith machine - Hevy-side mislabel, see the row's notes) |
-| Incline Bench Press (Smith Machine) | Incline Bench Press (Smith) (GRAVEYARD - pending, promote on 2nd appearance; new program 08/12/2026) |
-| Preacher Curl (Dumbbell) | Preacher Curl (Dumbbell) (GRAVEYARD - pending, promote on 2nd appearance; NOT the barbell `Preacher Curl` - do not merge) |
-| GHD Weighted | GHD (GRAVEYARD - pending, promote on 2nd appearance; 0 kg = bodyweight) |
+| Incline Bench Press (Smith Machine) | Incline Bench Press (Smith) (main charts from 08/12/2026 - new program, promoted on first appearance at Pawel's request) |
+| Preacher Curl (Dumbbell) | Preacher Curl (Dumbbell) (main charts from 08/12/2026; NOT the barbell `Preacher Curl` - do not merge) |
+| GHD Weighted | GHD (main charts from 08/12/2026; 0 kg = bodyweight) |
 | Single Leg Extensions | Single Leg Extensions (GRAVEYARD from 08/12/2026) |
 
 Note: **`Bicep Curl (Cable)` maps to the active `Bicep Curl`, not to the graveyard entry of
