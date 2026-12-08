@@ -29,6 +29,8 @@ eval(extract('runs', 'function formatPace'));
 eval(extract('tape', '// ========== WITHINGS WEIGH-INS'));
 eval(extract('weighins', '// ========== DATA =========='));
 eval(extract('scans', 'const labels = scans'));
+eval(extract('PT_BANK', 'const PT_BANK_RATE'));
+const TODAY = (src.match(/const TODAY = "(\d{4}-\d{2}-\d{2})"/) || [])[1];
 
 const isNum = v => typeof v === 'number' && !Number.isNaN(v);
 
@@ -170,6 +172,28 @@ scans.forEach(s => {
     if (prev && isNum(t.waist) && isNum(prev.waist) && Math.abs(t.waist - prev.waist) > 5)
       warnings.push(`tape ${t.date}: waist moved ${(t.waist - prev.waist).toFixed(1)} cm since ${prev.date} - re-measure or annotate`);
   });
+}
+
+// ---- PT session bank: dates in order, after the anchor, not in the future; balance >= 0 ----
+{
+  const iso = d => /^\d{4}-\d{2}-\d{2}$/.test(d);
+  const a = PT_BANK.anchor;
+  if (!a || !iso(a.date)) errors.push('PT_BANK: anchor.date missing or not ISO YYYY-MM-DD');
+  if (!a || !Number.isInteger(a.left) || a.left < 0) errors.push('PT_BANK: anchor.left must be a whole number >= 0');
+  let prev = null;
+  PT_BANK.sessions.forEach((d, i) => {
+    if (!iso(d)) errors.push(`PT_BANK.sessions[${i}]: "${d}" is not ISO YYYY-MM-DD`);
+    else if (a && d <= a.date) errors.push(`PT_BANK.sessions: ${d} is on or before the anchor ${a.date}, which already counts it`);
+    if (TODAY && d > TODAY) errors.push(`PT_BANK.sessions: ${d} is after TODAY ${TODAY}`);
+    if (prev && d <= prev) errors.push(`PT_BANK.sessions: ${d} out of order or duplicated after ${prev}`);
+    prev = d;
+  });
+  PT_BANK.topUps.forEach((u, i) => {
+    if (!u || !iso(u.date) || !Number.isInteger(u.added) || u.added <= 0) errors.push(`PT_BANK.topUps[${i}]: needs { date: ISO, added: whole number > 0 }`);
+  });
+  const left = a.left - PT_BANK.sessions.length + PT_BANK.topUps.reduce((t, u) => t + (u.added || 0), 0);
+  if (left < 0) errors.push(`PT_BANK: balance is ${left} - more sessions logged than paid for; check sessions/topUps with Pawel`);
+  if (left >= 0 && left <= 6) warnings.push(`PT_BANK: ${left} sessions left - tell Pawel`);
 }
 
 // ---- Numeric sanity: NaN/non-numeric values would silently break charts ----

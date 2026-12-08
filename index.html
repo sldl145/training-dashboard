@@ -2403,6 +2403,11 @@ function renderSummary() {
     { label: 'Time Span', value: span.months + ' mo', change: span.shortLabel },
     { label: 'Unique Sessions', value: allDates.size, change: '' },
   ];
+  const pt = ptBankStatus();
+  const [ay, am, ad] = PT_BANK.anchor.date.split('-');
+  cards.push({ label: 'PT Sessions Left', value: pt.left,
+    change: `${pt.used} used since ${ad}/${am}/${ay}` + (pt.added ? `, ${pt.added} bought` : '') +
+            (pt.left > 0 ? ` &middot; lasts to ~${pt.endLabel} at ${PT_BANK_RATE}/wk` : ' &middot; bank empty') });
 
   container.innerHTML = cards.map(c => `
     <div class="stat-card">
@@ -2707,6 +2712,35 @@ const GOALS = {
   month: '2026-12',
   groups: [],
 };
+
+// ========== PT SESSION BANK ==========
+// Prepaid PT sessions left. Added 08/12/2026 at Pawel's request ("PT session burn").
+//
+// PT_BANK is hand-edited DATA. The balance is never typed again after the anchor: it is
+// derived as anchor.left - sessions.length + the sum of topUps. Every gym session is a PT
+// session and its date is appended to `sessions`, UNLESS Pawel explicitly says "solo
+// session" (his rule, 08/12/2026) - never infer solo from anything else. When Pawel buys more, append
+// { date, added } to `topUps`. If Pawel ever gives a recount that disagrees, do not edit
+// the derivation - move the anchor to that date and count, and empty `sessions` up to it.
+//
+// anchor.left is the balance AFTER every session on anchor.date: Pawel gave 103 left,
+// "excluding today", on 08/12/2026 (Session #154), so 08/12 is already paid for.
+const PT_BANK = {
+  anchor: { date: '2026-12-08', left: 103 },
+  sessions: [],
+  topUps: [],
+};
+
+const PT_BANK_RATE = 3; // sessions per week, the programme's planned cadence - projection only
+function ptBankStatus() {
+  const used = PT_BANK.sessions.length;
+  const added = PT_BANK.topUps.reduce((t, u) => t + u.added, 0);
+  const left = PT_BANK.anchor.left - used + added;
+  const weeks = left / PT_BANK_RATE;
+  const end = new Date(TODAY + 'T12:00:00');
+  end.setDate(end.getDate() + Math.round(weeks * 7));
+  return { left, used, added, endLabel: end.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) };
+}
 
 // ========== RENDER GOALS ==========
 function evaluateGoal(goal, month) {
