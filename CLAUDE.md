@@ -91,6 +91,7 @@ Adding rows and values. The page's behaviour is untouched; only its contents mov
 
 - session rows in `exercises` / `graveyard` `data` arrays, and their `sets`
 - `runs[]` entries, `scans[]` entries, `weighins[]` entries, `tape[]` entries
+- `PT_BANK.sessions` dates and `PT_BANK.topUps` entries (PT session bank, below)
 - the `TODAY` constant
 - note text, correction annotations, `**NOT trend-valid**` markers
 - monthly hand-edits that follow directly from new data: the `GOALS` constant on rollover,
@@ -175,6 +176,25 @@ function: he cannot approve what he cannot follow.
   artifact — do not "fix" it, and do not repeat the pattern.
 - **Push via git CLI only.** Never move `index.html` content through MCP file-push tools —
   large files get silently truncated in transit.
+
+## PT session bank (Training tab, counter line at the top)
+
+Added 08/12/2026 at Pawel's request. `PT_BANK` in `index.html` holds an anchor
+(`{date, left}` - the balance Pawel gave, **after** every session on that date), the dates of
+PT sessions since, and any top-ups. The balance is derived, never typed:
+`anchor.left - sessions.length + sum(topUps.added)`.
+
+**Every gym session is a PT session and uses one from the bank, unless Pawel explicitly
+says "solo session"** (Pawel's rule, 08/12/2026). Do not ask, and do not infer solo from the
+Hevy title or anything else - only his words "solo session" exempt it. Each "update
+dashboard" session appends the date of every non-solo gym session to `PT_BANK.sessions`. Purchases: append `{date, added}` to
+`topUps`. If Pawel gives a recount that disagrees with the card, move the anchor to his
+number and date and empty `sessions` up to it - never fudge the derivation. The validator
+errors on a negative balance or a date on/before the anchor. The counter shows a run-out date at
+3/week, turns **amber below 20** and **red below 5** (Pawel, 08/12/2026); the validator warns below 20 -
+tell Pawel when it fires.
+Data track. The run-out projection (3/week, `PT_BANK_RATE`) is a derived figure: changing
+it is recalculation.
 
 ## Running data (Running tab)
 

@@ -169,6 +169,19 @@
     gap: 14px;
     margin-bottom: 28px;
   }
+  .pt-bank {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0 0 14px;
+    font-size: 0.85em;
+  }
+  .pt-bank-label { color: var(--muted); font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+  .pt-bank-count { font-weight: 700; font-size: 1.25em; color: var(--accent); }
+  .pt-bank-meta { color: var(--muted); }
+  .pt-bank-count.pt-amber { color: #d97706; }
+  .pt-bank-count.pt-red { color: var(--red); }
   .goals-empty {
     color: var(--muted);
     font-size: 0.9em;
@@ -832,6 +845,7 @@
 
 <!-- Training Tab -->
 <div id="training" class="tab-content active">
+  <div class="pt-bank" id="pt-bank"></div>
   <div class="summary-row" id="summary"></div>
   <div id="goals"></div>
   <div id="sections"></div>
@@ -2404,6 +2418,7 @@ function renderSummary() {
     { label: 'Unique Sessions', value: allDates.size, change: '' },
   ];
 
+
   container.innerHTML = cards.map(c => `
     <div class="stat-card">
       <div class="label">${c.label}</div>
@@ -2707,6 +2722,48 @@ const GOALS = {
   month: '2026-12',
   groups: [],
 };
+
+// ========== PT SESSION BANK ==========
+// Prepaid PT sessions left. Added 08/12/2026 at Pawel's request ("PT session burn").
+//
+// PT_BANK is hand-edited DATA. The balance is never typed again after the anchor: it is
+// derived as anchor.left - sessions.length + the sum of topUps. Every gym session is a PT
+// session and its date is appended to `sessions`, UNLESS Pawel explicitly says "solo
+// session" (his rule, 08/12/2026) - never infer solo from anything else. When Pawel buys more, append
+// { date, added } to `topUps`. If Pawel ever gives a recount that disagrees, do not edit
+// the derivation - move the anchor to that date and count, and empty `sessions` up to it.
+//
+// anchor.left is the balance AFTER every session on anchor.date: Pawel gave 103 left,
+// "excluding today", on 08/12/2026 (Session #154), so 08/12 is already paid for.
+const PT_BANK = {
+  anchor: { date: '2026-12-08', left: 103 },
+  sessions: [],
+  topUps: [],
+};
+
+const PT_BANK_RATE = 3; // sessions per week, the programme's planned cadence - projection only
+const PT_BANK_AMBER = 20; // fewer than this left: amber (Pawel, 08/12/2026)
+const PT_BANK_RED = 5;    // fewer than this left: red
+function ptBankStatus() {
+  const used = PT_BANK.sessions.length;
+  const added = PT_BANK.topUps.reduce((t, u) => t + u.added, 0);
+  const left = PT_BANK.anchor.left - used + added;
+  // Run-out projection: the last paid session falls left / rate weeks after TODAY.
+  const end = new Date(TODAY + 'T12:00:00');
+  end.setDate(end.getDate() + Math.round(left / PT_BANK_RATE * 7));
+  const endLabel = [end.getDate(), end.getMonth() + 1].map(n => String(n).padStart(2, '0')).join('/') + '/' + end.getFullYear();
+  const level = left < PT_BANK_RED ? 'red' : left < PT_BANK_AMBER ? 'amber' : 'ok';
+  return { left, used, added, endLabel, level };
+}
+
+function renderPtBank() {
+  const pt = ptBankStatus();
+  const [ay, am, ad] = PT_BANK.anchor.date.split('-');
+  const meta = `${pt.used} used since ${ad}/${am}/${ay}` + (pt.added ? `, ${pt.added} bought` : '') +
+    (pt.left > 0 ? ` &middot; runs out ~${pt.endLabel} at ${PT_BANK_RATE}/week` : ' &middot; bank empty');
+  document.getElementById('pt-bank').innerHTML =
+    `<span class="pt-bank-label">PT sessions left</span><span class="pt-bank-count pt-${pt.level}">${pt.left}</span><span class="pt-bank-meta">${meta}</span>`;
+}
 
 // ========== RENDER GOALS ==========
 function evaluateGoal(goal, month) {
@@ -3015,6 +3072,7 @@ function renderInjuryLog() {
 renderHeader();
 renderSummary();
 renderGoals();
+renderPtBank();
 renderCharts();
 renderTables();
 renderGraveyard();

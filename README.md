@@ -26,7 +26,7 @@ flowchart TD
         D2 --> D3["Fetch ground truth<br/>Hevy API or pasted export<br/>(Hevy always wins)"]
         D3 --> D3W["Pull Withings weigh-ins<br/>everything since the last one on file<br/>(withings-mcp Worker)"]
         D3W --> D3T["Append any tape measurements<br/>waist/hip, dedup on date<br/>(docs/TAPE_SPEC.md)"]
-        D3T --> D4["Targeted edits to index.html<br/>(TODAY bump, data appends, goals)"]
+        D3T --> D4["Targeted edits to index.html<br/>(TODAY bump, data appends, goals,<br/>PT session date into PT_BANK)"]
         D4 --> D5["Checks: scripts/validate.js<br/>+ scripts/smoke.js (real browser)"]
         D5 --> D6["git push main — data track<br/>+ check off Decisions in Notion"]
     end
@@ -81,7 +81,7 @@ flowchart TD
   14 days against the 14 before (tape: 28-day blocks, as it is weekly), with a noise threshold computed from the series' own scatter
   — is the number to answer from. See [`docs/BLOCK_COMPARISON.md`](docs/BLOCK_COMPARISON.md).
 - **This repo** is the rendered dashboard and the system of record for how updates work.
-- **Two tracks.** Data (session rows, runs, scans, weigh-ins, `TODAY`, monthly goals cards) goes
+- **Two tracks.** Data (session rows, runs, scans, weigh-ins, `TODAY`, monthly goals cards, PT bank dates) goes
   straight to `main` — a gym session is never held up by a review. Anything touching
   renderers, scripts, or docs goes via a branch and a PR that Pawel merges. Full boundary
   in [`CLAUDE.md`](CLAUDE.md) → Two-track publishing.
