@@ -116,7 +116,9 @@ function findChromium() {
 
   // Tab 1: Training (active on load)
   await settle();
-  failures.push(...await checkActiveTab('Training', 5));
+  // One chart per active lift - derived, so retiring a lift to the graveyard does not trip it
+  // (fixed 08/12/2026, when six lifts retired at once left 4 and the old fixed 5 failed).
+  failures.push(...await checkActiveTab('Training', await page.evaluate(() => Object.keys(exercises).length)));
   failures.push(...await chartsAtRest('Training'));
   failures.push(...await checkDrift('Training'));
 
@@ -146,14 +148,15 @@ function findChromium() {
   }));
 
   // Range controls (10/09/2026): 12W default, presets, prev/next, URL state, reset, and
-  // the y axis following the window. Bench Press stands in for every lift chart - they
-  // all hang off the same RANGE tab.
+  // the y axis following the window. The first lift chart stands in for every lift chart - they
+  // all hang off the same RANGE tab. (It was hard-wired to Bench Press until Bench retired 08/12/2026.)
   failures.push(...await page.evaluate(() => {
     const out = [];
     const bar = document.getElementById('range-training');
     if (!bar) return ['Training: #range-training is missing'];
-    const chart = Chart.getChart(document.getElementById('chart-Bench_Press'));
-    if (!chart) return ['Training: no Bench Press chart to test the range against'];
+    const first = document.querySelector('#training canvas[id^="chart-"]');
+    const chart = first && Chart.getChart(first);
+    if (!chart) return ['Training: no lift chart to test the range against'];
     const DAY = 864e5;
     const span = () => (chart.options.scales.x.max - chart.options.scales.x.min) / DAY;
     const near = (a, b) => Math.abs(a - b) <= 1.1;
