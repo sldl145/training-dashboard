@@ -177,7 +177,7 @@ function: he cannot approve what he cannot follow.
 - **Push via git CLI only.** Never move `index.html` content through MCP file-push tools —
   large files get silently truncated in transit.
 
-## PT session bank (Training tab, "PT Sessions Left" card)
+## PT session bank (Training tab, counter line at the top)
 
 Added 08/12/2026 at Pawel's request. `PT_BANK` in `index.html` holds an anchor
 (`{date, left}` - the balance Pawel gave, **after** every session on that date), the dates of
