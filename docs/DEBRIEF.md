@@ -46,6 +46,13 @@ Practical form:
   where the analysis actually happens, and it is most of the value of the debrief.
 - If an answer opens something bigger, follow it rather than marching through the list.
 
+## Split-arm lifts - one extra question
+
+For a lift tracked per arm (currently **Preacher Curl (Dumbbell)**, from 14/12/2026), Hevy
+usually logs both arms under one exercise, so the sets need mapping to arms. Propose the
+mapping and ask Pawel to confirm it, as its own question in the sequence (precedent: #157,
+"10 x 8 left, 12 x 8 right, 12 x 1 left, 12 x 10 right - correct?").
+
 ## Where the data lives
 
 Everything hangs off the **Gym Hub** in Notion (`349b42b1-9c89-81f6-9a18-c723b2273f98`).

@@ -369,6 +369,15 @@ with the heavier single still in `sets` — only when the session note explicitl
 - `data` arrays are chronologically sorted; every row should have `sets` (a few legacy
   PT-only rows don't — never add new ones without).
 - The summary MUST match a real set (validator enforces this).
+- **Per-arm sets** (added 14/12/2026, Pawel): on a lift whose arms are tracked separately,
+  each set carries `"arm":"L"` or `"arm":"R"`, e.g. `{"w":12,"r":10,"arm":"R"}`. Tag every set
+  in the row or none (validator enforces both). The row summary still follows the
+  heaviest-weight rule across both arms; the chart then draws Left and Right e1RM as two
+  lines on one axis, each arm's point picked by the heaviest-weight rule within that arm.
+  Rows before the split stay untagged and plot as one "Both arms" line - never back-fill
+  arms from memory. Current split lifts: **Preacher Curl (Dumbbell)** from 14/12/2026
+  (Session #157). Hevy records both arms under one exercise, so unless the PT logs each
+  arm as its own Hevy exercise, ask Pawel in the debrief which set was which arm.
 
 ### Notes style
 - Narrative, information-dense; session number as `Session #NNN`; RPE where known.
