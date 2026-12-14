@@ -372,8 +372,11 @@ with the heavier single still in `sets` — only when the session note explicitl
 - **Per-arm sets** (added 14/12/2026, Pawel): on a lift whose arms are tracked separately,
   each set carries `"arm":"L"` or `"arm":"R"`, e.g. `{"w":12,"r":10,"arm":"R"}`. Tag every set
   in the row or none (validator enforces both). The row summary still follows the
-  heaviest-weight rule across both arms; the chart then draws Left and Right e1RM as two
-  lines on one axis, each arm's point picked by the heaviest-weight rule within that arm.
+  heaviest-weight rule across both arms; the chart then draws Left and Right **weight lifted**
+  as two lines on one axis (not e1RM - Pawel, 14/12/2026: plot the numbers he lifted), each
+  arm's point the heaviest weight that arm completed, reps in the tooltip. A missed attempt
+  Hevy logged gets `"failed":true` on the set: it stays in `sets` and the set list but never
+  sets an arm's point (precedent: left 12 x 1, 14/12/2026).
   Rows before the split stay untagged and plot as one "Both arms" line - never back-fill
   arms from memory. Current split lifts: **Preacher Curl (Dumbbell)** from 14/12/2026
   (Session #157). Hevy records both arms under one exercise, so unless the PT logs each

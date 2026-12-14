@@ -206,6 +206,7 @@ for (const [name, ex] of Object.entries(exercises)) {
     const sets = d.sets || [];
     const tagged = sets.filter(s => s.arm !== undefined);
     tagged.forEach((s, i) => { if (s.arm !== 'L' && s.arm !== 'R') errors.push(`${name} ${d.date}: set arm must be "L" or "R", got ${JSON.stringify(s.arm)}`); });
+    sets.forEach((s, i) => { if (s.failed !== undefined && s.failed !== true) errors.push(`${name} ${d.date}: set ${i + 1} failed must be true or absent, got ${JSON.stringify(s.failed)}`); });
     if (tagged.length && tagged.length !== sets.length) errors.push(`${name} ${d.date}: ${tagged.length} of ${sets.length} sets carry an arm - tag every set or none`);
   });
 }

@@ -1520,7 +1520,7 @@ const exercises = {
     data: [
       {"date":"2026-12-08","weight":12,"bestReps":4,"note":"12 x 4 then 10 x 5, e1RM 13.1 - **first appearance**. Dumbbell, so not comparable to the barbell Preacher Curl series. Session #154.","sets":[{"w":12,"r":4},{"w":10,"r":5}]},
       {"date":"2026-12-10","weight":12,"bestReps":5,"note":"10 x 4, 10 x 10, 8 x 12, then 12 x 5 - e1RM 13.5, a touch up on the 12 x 4 of 08/12 (#154) [e1RM 13.1], and 10 x 10 doubles that session's 10 x 5. Four sets, a volume day. Session #155.","sets":[{"w":10,"r":4},{"w":10,"r":10},{"w":8,"r":12},{"w":12,"r":5}]},
-      {"date":"2026-12-14","weight":12,"bestReps":10,"note":"Sets by arm (Pawel): left 10 x 8, then a failed 12 x 1; right 12 x 8, then 12 x 10. Top set 12 x 10 (right), e1RM 16.0, up 19% on 12 x 5 on 10/12 (#155) [e1RM 13.5]; left best 10 x 8 [e1RM 12.4]. **Arms differ by a full dumbbell step** - Pawel wants them tracked separately from here. Earlier rows do not record which arm did which set. Session #157.","sets":[{"w":10,"r":8,"arm":"L"},{"w":12,"r":8,"arm":"R"},{"w":12,"r":1,"arm":"L"},{"w":12,"r":10,"arm":"R"}]}
+      {"date":"2026-12-14","weight":12,"bestReps":10,"note":"Sets by arm (Pawel): left 10 x 8, then a failed 12 x 1; right 12 x 8, then 12 x 10. Top set 12 x 10 (right), e1RM 16.0, up 19% on 12 x 5 on 10/12 (#155) [e1RM 13.5]; left best 10 x 8 [e1RM 12.4]. **Arms differ by a full dumbbell step** - Pawel wants them tracked separately from here. Earlier rows do not record which arm did which set. Session #157.","sets":[{"w":10,"r":8,"arm":"L"},{"w":12,"r":8,"arm":"R"},{"w":12,"r":1,"arm":"L","failed":true},{"w":12,"r":10,"arm":"R"}]}
     ]
   },
   "SLDL": {
@@ -2473,8 +2473,10 @@ function getOrderedNames() {
 // ========== PER-ARM SPLIT (added 14/12/2026, Pawel) ==========
 // A set may carry arm: 'L' | 'R' on a unilateral lift whose arms are tracked separately
 // (first: Preacher Curl (Dumbbell), Session #157). A row is split when its sets carry arms.
-// Each arm's point follows the heaviest-weight rule within that arm's own sets, and the
-// chart plots each arm's e1RM on one axis so the gap between arms reads directly.
+// Each arm's point is the heaviest weight that arm completed, with the best reps at that
+// weight (reps in the tooltip); the chart plots weight lifted, not e1RM, so the numbers are
+// the ones Pawel lifted (his call, 14/12/2026). A set marked failed: true (a missed attempt
+// Hevy logged) stays in the set list but never sets an arm's point.
 // Rows before the split carry no arm and are drawn as one 'Both arms' line.
 const ARMS = [
   { key: 'L', label: 'Left', color: '#2563eb' },
@@ -2482,14 +2484,14 @@ const ARMS = [
 ];
 function isSplitRow(d) { return !!(d.sets && d.sets.some(s => s.arm)); }
 function armTop(d, arm) {
-  const s = (d.sets || []).filter(x => x.arm === arm);
+  const s = (d.sets || []).filter(x => x.arm === arm && !x.failed);
   if (!s.length) return null;
   const w = Math.max(...s.map(x => x.w));
   const r = Math.max(...s.filter(x => x.w === w).map(x => x.r));
   return { w, r };
 }
 function setChipLabel(s, i) {
-  return `<span class="set-num">S${i+1}${s.arm ? ' ' + s.arm : ''}</span>`;
+  return `<span class="set-num">S${i+1}${s.arm ? ' ' + s.arm : ''}${s.failed ? ' failed' : ''}</span>`;
 }
 
 function renderCharts() {
@@ -2572,10 +2574,10 @@ function renderCharts() {
       requestAnimationFrame(() => {
         const ctx = document.getElementById(chartId);
         if (!ctx) return;
-        const armPoint = (d, i, t) => ({ x: xs[i], y: Math.round(e1rm(t.w, t.r) * 10) / 10, w: t.w, r: t.r });
+        const armPoint = (d, i, t) => ({ x: xs[i], y: t.w, w: t.w, r: t.r });
         const splitDatasets = !split ? null : [
           ...ARMS.map(a => ({
-            label: a.label + ' e1RM',
+            label: a.label + ' (kg)',
             data: data.map((d, i) => { const t = isSplitRow(d) ? armTop(d, a.key) : null; return t ? armPoint(d, i, t) : null; }).filter(Boolean),
             borderColor: a.color,
             backgroundColor: a.color,
@@ -2589,7 +2591,7 @@ function renderCharts() {
             segment: { borderColor: ctx => isGap(ctx) ? 'transparent' : undefined },
           })),
           {
-            label: 'Both arms e1RM (before split)',
+            label: 'Both arms (before split)',
             data: data.map((d, i) => isSplitRow(d) ? null : armPoint(d, i, { w: d.weight, r: d.bestReps })).filter(Boolean),
             borderColor: '#94a3b8',
             backgroundColor: '#94a3b8',
@@ -2667,7 +2669,7 @@ function renderCharts() {
                 bodyFont: { size: 11 },
                 callbacks: {
                   title: items => items.length ? tooltipDate(items[0].parsed.x) : '',
-                  ...(split ? { label: c => `${c.dataset.label}: ${c.raw.y} kg (${c.raw.w} kg x ${c.raw.r})` } : {}),
+                  ...(split ? { label: c => `${c.dataset.label.replace(' (kg)', '')}: ${c.raw.w} kg x ${c.raw.r}` } : {}),
                 }
               }
             },
@@ -2680,12 +2682,12 @@ function renderCharts() {
               },
               y: {
                 position: 'left',
-                title: { display: true, text: split ? 'Est. 1RM (kg)' : 'Weight (kg)', color: '#94a3b8', font: { size: 10 } },
+                title: { display: true, text: 'Weight (kg)', color: '#94a3b8', font: { size: 10 } },
                 ticks: { color: '#94a3b8', font: { size: 10 } },
                 grid: { color: '#f1f5f9' },
               },
               y1: {
-                display: !split,   // split charts plot e1RM only - no reps series on the right axis
+                display: !split,   // split charts plot weight per arm only - reps are in the tooltip
                 position: 'right',
                 title: { display: true, text: 'Reps', color: '#cbd5e1', font: { size: 10 } },
                 ticks: { color: '#cbd5e1', font: { size: 10 } },
