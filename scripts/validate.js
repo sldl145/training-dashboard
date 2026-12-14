@@ -201,6 +201,12 @@ for (const [name, ex] of Object.entries(exercises)) {
   ex.data.forEach(d => {
     if (!isNum(d.weight) || !isNum(d.bestReps)) errors.push(`${name} ${d.date}: non-numeric weight/bestReps`);
     (d.sets || []).forEach((s, i) => { if (!isNum(s.w) || !isNum(s.r)) errors.push(`${name} ${d.date}: non-numeric set ${i + 1}`); });
+    // Per-arm split (14/12/2026): arm is 'L' or 'R', and a row is either fully tagged or not at all -
+    // a half-tagged row would silently drop its untagged sets from both arm lines.
+    const sets = d.sets || [];
+    const tagged = sets.filter(s => s.arm !== undefined);
+    tagged.forEach((s, i) => { if (s.arm !== 'L' && s.arm !== 'R') errors.push(`${name} ${d.date}: set arm must be "L" or "R", got ${JSON.stringify(s.arm)}`); });
+    if (tagged.length && tagged.length !== sets.length) errors.push(`${name} ${d.date}: ${tagged.length} of ${sets.length} sets carry an arm - tag every set or none`);
   });
 }
 runs.forEach(r => { if (!isNum(r.distance) || !isNum(r.durationSec) || !isNum(r.avgPaceSec)) errors.push(`run ${r.date}: non-numeric distance/duration/pace`); });

@@ -26,7 +26,7 @@ flowchart TD
         D2 --> D3["Fetch ground truth<br/>Hevy API or pasted export<br/>(Hevy always wins)"]
         D3 --> D3W["Pull Withings weigh-ins<br/>everything since the last one on file<br/>(withings-mcp Worker)"]
         D3W --> D3T["Append any tape measurements<br/>waist/hip, dedup on date<br/>(docs/TAPE_SPEC.md)"]
-        D3T --> D4["Targeted edits to index.html<br/>(TODAY bump, data appends, goals,<br/>PT session date into PT_BANK)"]
+        D3T --> D4["Targeted edits to index.html<br/>(TODAY bump, data appends, goals,<br/>PT session date into PT_BANK,<br/>arm tags on split-arm lifts)"]
         D4 --> D5["Checks: scripts/validate.js<br/>+ scripts/smoke.js (real browser)"]
         D5 --> D6["git push main — data track<br/>+ check off Decisions in Notion"]
     end

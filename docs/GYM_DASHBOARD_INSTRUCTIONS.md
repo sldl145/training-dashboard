@@ -131,6 +131,11 @@ For each exercise in a session, extract ONE data point:
 
 Example: Bench Press 75 x 4, 75 x 4, 70 x 8 -> `{ weight: 75, bestReps: 4 }`.
 
+**Split-arm lifts** (from 14/12/2026 - currently Preacher Curl (Dumbbell)): still ONE data
+point per session, summarised across both arms as above, but every set carries
+`arm: "L"` or `"R"` (schema in CLAUDE.md). The arm mapping comes from Pawel in the debrief
+unless the PT logged each arm as a separate Hevy exercise; never guess it from set order.
+
 Exception: the very first Bench Press session (11/02/2026) has TWO entries (75 x 1 and
 60 x 5) documenting both the initial test and the deload decision. One-off - never repeat.
 
