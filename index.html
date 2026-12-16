@@ -1527,8 +1527,43 @@ const exercises = {
       {"date":"2026-12-16","weight":12,"bestReps":9,"note":"Sets by arm (Pawel): left 10 x 12, then 10 x 3 dead stop; right 12 x 3 dead stop, then 12 x 9. Dead stop = each rep started from a full stop at the bottom, no stretch rebound - a harder variation at the same load, so its low rep counts are by design, not misses. Left up 4 reps at 10 kg on 10 x 8 on 14/12 (#157) [e1RM 14.4 vs 12.4]; right 12 x 9 [e1RM 15.4] is one rep under 12 x 10 on 14/12 [e1RM 16.0], done straight after the dead-stop set. Session #158.","sets":[{"w":10,"r":12,"arm":"L"},{"w":12,"r":3,"arm":"R"},{"w":10,"r":3,"arm":"L"},{"w":12,"r":9,"arm":"R"}]}
     ]
   },
+  "Chest Fly": {
+    muscle: "Chest", unit: "kg", type: "isolation",
+    data: [
+      {"date":"2025-11-15","weight":75,"bestReps":4,"note":"Backfilled from Hevy 13/07/2026 (Seated Chest Flys (Cable)).","sets":[{"w":68,"r":7},{"w":75,"r":4}]},
+      {"date":"2026-02-02","weight":82,"bestReps":7,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":7}]},
+      {"date":"2026-02-07","weight":82,"bestReps":7,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":7},{"w":75,"r":6}]},
+      {"date":"2026-02-09","weight":82,"bestReps":5,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":5}]},
+      {"date":"2026-02-14","weight":82,"bestReps":5,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":5},{"w":75,"r":5},{"w":61,"r":8}]},
+      {"date":"2026-02-16","weight":64,"bestReps":10,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":64,"r":10}]},
+      {"date":"2026-02-21","weight":75,"bestReps":8,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":75,"r":8},{"w":75,"r":6}]},
+      {"date":"2026-02-23","weight":77.5,"bestReps":8,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":77.5,"r":8}]},
+      {"date":"2026-03-01","weight":82,"bestReps":7,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":7},{"w":82,"r":5}]},
+      {"date":"2026-12-10","weight":59,"bestReps":8,"note":"47 x 8 then 59 x 8, e1RM 73.2 - first Chest Fly (machine) since 01/03/2026 [82 x 7, e1RM 98.4], nine months and a different program ago, so a new baseline rather than a decline. Back as part of the new program (Pawel 2), so off the graveyard and onto the main charts. Session #155.","sets":[{"w":47,"r":8},{"w":59,"r":8}]},
+      {"date":"2026-12-12","weight":61,"bestReps":7,"note":"53 x 8 then 61 x 7, e1RM 73.2 - flat on 59 x 8 on 10/12 (#155) [e1RM 73.2], with a 2 kg heavier top set. Third lift of Pawel 3. Session #156.","sets":[{"w":53,"r":8},{"w":61,"r":7}]},
+      {"date":"2026-12-16","weight":68,"bestReps":8,"note":"68 x 8, single set, e1RM 84.4 - up 15% on 61 x 7 on 12/12 (#156) [e1RM 73.2], 7 kg heavier for one more rep. Session #158.","sets":[{"w":68,"r":8}]}
+    ]
+  },
+  "Seated Cable Row (V Grip)": {
+    muscle: "Mid-back / Biceps", unit: "kg", type: "compound",
+    data: [
+      {"date":"2026-12-10","weight":80,"bestReps":6,"note":"80 x 6 single set, e1RM 92.9 - **first appearance**. Cable with a V-grip (Hevy: Seated Cable Row - V Grip (Cable)), a different machine from the retired Seated Row series (row machine, last 97 x 5 on 24/10, #152) - not comparable, so a new series. New program day 2, on the main charts from its first appearance (Pawel's 08/12 rule for the new program). Session #155.","sets":[{"w":80,"r":6}]},
+      {"date":"2026-12-12","weight":80,"bestReps":6,"note":"80 x 6 twice, e1RM 92.9 - same load as the first appearance on 10/12 (#155), now two sets. Fourth lift of Pawel 3. Session #156.","sets":[{"w":80,"r":6},{"w":80,"r":6}]},
+      {"date":"2026-12-16","weight":80,"bestReps":8,"note":"80 x 8 twice, e1RM 99.3 - up 7% on 80 x 6 x 2 on 12/12 (#156) [e1RM 92.9], two reps more per set at the same load. Third lift of Pawel 2. Session #158.","sets":[{"w":80,"r":8},{"w":80,"r":8}]}
+    ]
+  },
+  "Crunch (Weighted)": {
+    muscle: "Core", unit: "kg", type: "isolation",
+    data: [
+      {"date":"2026-12-16","weight":0,"bestReps":10,"note":"0 x 10, single set - first appearance, last lift of Pawel 2. Bodyweight only. Core work added to the program and expected to stay (Pawel), so on the main charts from the start (08/12 rule for new-program lifts). Session #158.","sets":[{"w":0,"r":10}]}
+    ]
+  },
+};
+
+// ========== GRAVEYARD (preserved data, removed from main charts) ==========
+const graveyard = {
   "SLDL": {
-    muscle: "Hamstrings / Glutes", unit: "kg", type: "compound",
+    muscle: "Hamstrings / Glutes", unit: "kg", type: "compound", reason: "Taken out of the program 16/12/2026 (Pawel, Session #158) - GHD took its Pawel 2 slot. Was back on day 2 for one session (10/12, #155) after the 08/12 RDL retirement. History kept; not deleted.", lastSession: "10/12/2026",
     data: [
       {"date":"2025-12-13","weight":105,"bestReps":6,"note":"New exercise","sets":[{"w":95,"r":6},{"w":105,"r":6}]},
       {"date":"2025-12-15","weight":125,"bestReps":5,"note":"Weight PR","sets":[{"w":125,"r":5}]},
@@ -1572,41 +1607,6 @@ const exercises = {
       {"date":"2026-07-04","weight":125,"bestReps":8,"note":"125 x 8 - single high-rep volume set (e1RM ~155), deliberately below the 145 working band. SLDL last in a Pawel 3, hamstring volume work for the running build. Clean. Load restriction stays closed. Session #111.","sets":[{"w":125,"r":8}]},
       {"date":"2026-07-06","weight":135,"bestReps":8,"note":"135 x 8 - single volume set (e1RM ~167), +10 kg on the 04/07 volume set (125 x 8 #111) at the same 8 reps, still below the 145 working band. SLDL last in a Pawel 1. Clean. Load restriction stays closed. Session #112.","sets":[{"w":135,"r":8}]},
       {"date":"2026-12-10","weight":80,"bestReps":8,"note":"80 x 8 single set, e1RM 99.3 - first SLDL since 06/07/2026 (#112) [135 x 8, e1RM 167.6]. Back in the new program on day 2 after RDL was retired on 08/12, so off the graveyard and onto the main charts. A re-entry load on legs still sore from the 08/12 leg press (#154), PT-chosen - a plan reading, not a capacity reading (#148 precedent, no marker). Session #155.","sets":[{"w":80,"r":8}]}
-    ]
-  },
-  "Chest Fly": {
-    muscle: "Chest", unit: "kg", type: "isolation",
-    data: [
-      {"date":"2025-11-15","weight":75,"bestReps":4,"note":"Backfilled from Hevy 13/07/2026 (Seated Chest Flys (Cable)).","sets":[{"w":68,"r":7},{"w":75,"r":4}]},
-      {"date":"2026-02-02","weight":82,"bestReps":7,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":7}]},
-      {"date":"2026-02-07","weight":82,"bestReps":7,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":7},{"w":75,"r":6}]},
-      {"date":"2026-02-09","weight":82,"bestReps":5,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":5}]},
-      {"date":"2026-02-14","weight":82,"bestReps":5,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":5},{"w":75,"r":5},{"w":61,"r":8}]},
-      {"date":"2026-02-16","weight":64,"bestReps":10,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":64,"r":10}]},
-      {"date":"2026-02-21","weight":75,"bestReps":8,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":75,"r":8},{"w":75,"r":6}]},
-      {"date":"2026-02-23","weight":77.5,"bestReps":8,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":77.5,"r":8}]},
-      {"date":"2026-03-01","weight":82,"bestReps":7,"note":"Backfilled from Hevy 13/07/2026 (Chest Fly (Machine)).","sets":[{"w":82,"r":7},{"w":82,"r":5}]},
-      {"date":"2026-12-10","weight":59,"bestReps":8,"note":"47 x 8 then 59 x 8, e1RM 73.2 - first Chest Fly (machine) since 01/03/2026 [82 x 7, e1RM 98.4], nine months and a different program ago, so a new baseline rather than a decline. Back as part of the new program (Pawel 2), so off the graveyard and onto the main charts. Session #155.","sets":[{"w":47,"r":8},{"w":59,"r":8}]},
-      {"date":"2026-12-12","weight":61,"bestReps":7,"note":"53 x 8 then 61 x 7, e1RM 73.2 - flat on 59 x 8 on 10/12 (#155) [e1RM 73.2], with a 2 kg heavier top set. Third lift of Pawel 3. Session #156.","sets":[{"w":53,"r":8},{"w":61,"r":7}]},
-      {"date":"2026-12-16","weight":68,"bestReps":8,"note":"68 x 8, single set, e1RM 84.4 - up 15% on 61 x 7 on 12/12 (#156) [e1RM 73.2], 7 kg heavier for one more rep. Session #158.","sets":[{"w":68,"r":8}]}
-    ]
-  },
-  "Seated Cable Row (V Grip)": {
-    muscle: "Mid-back / Biceps", unit: "kg", type: "compound",
-    data: [
-      {"date":"2026-12-10","weight":80,"bestReps":6,"note":"80 x 6 single set, e1RM 92.9 - **first appearance**. Cable with a V-grip (Hevy: Seated Cable Row - V Grip (Cable)), a different machine from the retired Seated Row series (row machine, last 97 x 5 on 24/10, #152) - not comparable, so a new series. New program day 2, on the main charts from its first appearance (Pawel's 08/12 rule for the new program). Session #155.","sets":[{"w":80,"r":6}]},
-      {"date":"2026-12-12","weight":80,"bestReps":6,"note":"80 x 6 twice, e1RM 92.9 - same load as the first appearance on 10/12 (#155), now two sets. Fourth lift of Pawel 3. Session #156.","sets":[{"w":80,"r":6},{"w":80,"r":6}]},
-      {"date":"2026-12-16","weight":80,"bestReps":8,"note":"80 x 8 twice, e1RM 99.3 - up 7% on 80 x 6 x 2 on 12/12 (#156) [e1RM 92.9], two reps more per set at the same load. Third lift of Pawel 2. Session #158.","sets":[{"w":80,"r":8},{"w":80,"r":8}]}
-    ]
-  },
-};
-
-// ========== GRAVEYARD (preserved data, removed from main charts) ==========
-const graveyard = {
-  "Crunch (Weighted)": {
-    muscle: "Core", unit: "kg", type: "isolation", reason: "Pending classification - first appearance 16/12/2026 (Session #158), logged in Hevy as Crunch (Weighted) at 0 kg, so bodyweight only. Per the Single Leg Extensions precedent (#117), a single appearance is not baselined as an active lift. Promote on second occurrence.", lastSession: "16/12/2026",
-    data: [
-      {"date":"2026-12-16","weight":0,"bestReps":10,"note":"0 x 10, single set - first appearance, last lift of Pawel 2. Bodyweight only. Session #158.","sets":[{"w":0,"r":10}]}
     ]
   },
   "Bicep Curl": {
@@ -2472,7 +2472,9 @@ const EXERCISE_ORDER = [
   "Incline Bench Press (Smith)", "Overhead Press", "Leg Press", "GHD",
   "Lat Pulldown", "JM Press", "Preacher Curl (Dumbbell)",
   // Day 2 (Pawel 2, 10/12/2026, Session #155): back from the graveyard / new on first appearance.
-  "Seated Cable Row (V Grip)", "Chest Fly", "SLDL"
+  "Seated Cable Row (V Grip)", "Chest Fly",
+  // 16/12/2026 (Session #158): SLDL out of the program (to the graveyard), Crunch added (Pawel).
+  "Crunch (Weighted)"
 ];
 
 function getOrderedNames() {
