@@ -2350,7 +2350,7 @@ const graveyard = {
 
 // ========== HELPERS ==========
 // TODAY is the ONLY date constant to update each session. Everything else derives from it.
-const TODAY = "2026-12-16";
+const TODAY = "2026-12-17";
 
 // Derived automatically - do not edit these.
 function shiftDate(iso, days) {
@@ -3506,6 +3506,7 @@ const tape = [
   { date: "2026-11-26", waist: 87.0, hip: 98.0, note: null },
   { date: "2026-12-04", waist: 87.0, hip: 95.0, note: null },
   { date: "2026-12-10", waist: 85.0, hip: 94.0, note: null },
+  { date: "2026-12-17", waist: 85.0, hip: 94.0, note: null },
 ];
 
 // ========== WITHINGS WEIGH-INS (daily, home Body Scan) ==========
@@ -4031,6 +4032,15 @@ const weighins = [
       ffm:    {"trunk":36.02,"lLeg":11.56,"rLeg":11.57,"lArm":4.24,"rArm":4.19},
       fat:    {"trunk":6.59,"lLeg":1.84,"rLeg":1.84,"lArm":0.42,"rArm":0.42},
       muscle: {"trunk":34.23,"lLeg":10.87,"rLeg":10.86,"lArm":4.2,"rArm":4.14}
+    }, note: null },
+  { dt: "2026-12-17T05:03:49", algo: 218300672,
+    kg: 78.9, fatPct: 12.81, fatKg: 10.11, ffmKg: 68.8, muscleKg: 65.46,
+    boneKg: 3.34, waterKg: 46.31, ecwKg: 17.13, icwKg: 29.18,
+    vfi: 2.5, bmr: 1980, metAge: 37, hr: 107, nhs: 77.3, pwv: 6.87, vascAge: 43.9,
+    seg: {
+      ffm:    {"trunk":36.38,"lLeg":11.79,"rLeg":12.04,"lArm":4.3,"rArm":4.28},
+      fat:    {"trunk":6.22,"lLeg":1.71,"rLeg":1.41,"lArm":0.38,"rArm":0.38},
+      muscle: {"trunk":34.77,"lLeg":11.07,"rLeg":11.12,"lArm":4.26,"rArm":4.24}
     }, note: null },
 ];
 
