@@ -53,7 +53,8 @@ The primary lifting data source is the Hevy workout tracking app.
 | Overhead Press (Barbell) | Overhead Press |
 | Pull Up (Weighted) | Weighted Pull-ups |
 | Seated Row (Machine) | Seated Row (GRAVEYARD from 08/12/2026) |
-| Straight Leg Deadlift | SLDL (GRAVEYARD) |
+| Seated Cable Row - V Grip (Cable) | Seated Cable Row (V Grip) (main charts from 10/12/2026, #155 - new program day 2; a different machine from `Seated Row`, do not merge) |
+| Straight Leg Deadlift | SLDL (main charts again from 10/12/2026, #155 - new program day 2) |
 | Bench Press (Barbell) | Bench Press (GRAVEYARD from 08/12/2026) |
 | Squat (Barbell) | Barbell Squat |
 | Preacher Curl (Barbell) | Preacher Curl |
@@ -72,8 +73,8 @@ The primary lifting data source is the Hevy workout tracking app.
 | Iso-Lateral Row (Machine) | Iso-Lateral Row (GRAVEYARD) |
 | Chin Up (Weighted) | Chin-ups (GRAVEYARD) |
 | Pull Up (Band) | Weighted Pull-ups / Band-Assisted Pull-ups (see below) |
-| Chest Fly (Machine) | Chest Fly (GRAVEYARD) |
-| Seated Chest Flys (Cable) | Chest Fly (GRAVEYARD) |
+| Chest Fly (Machine) | Chest Fly (main charts again from 10/12/2026, #155 - new program day 2) |
+| Seated Chest Flys (Cable) | Chest Fly (same series; cable variant, one 2025 session) |
 | Back Extension (Weighted Hyperextension) | Back Extension (GRAVEYARD) |
 | Chest Dip (Assisted) | Chest Dip (Assisted) (GRAVEYARD) |
 | Chest Press (Machine) | Chest Press (Machine) (GRAVEYARD) |
