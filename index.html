@@ -2854,8 +2854,21 @@ function renderTables() {
 // month so far (Brzycki, the page's own e1rm()) - the same set-level view the DONE test uses. e1RM is noisy at the 2-3 kg level, so
 // the fill is a reading of the month's best session, not a percentage to quote.
 const GOALS = {
-  month: '2026-12',
-  groups: [],
+  month: '2027-01',
+  groups: [
+    { tag: 'primary', label: 'Push', title: 'Incline Smith / OHP / Chest Fly', goals: [
+      { lift: 'Incline Bench Press (Smith)', target: { w: 62.5, r: 6 }, from: { w: 55,   r: 8 } },
+      { lift: 'Overhead Press',              target: { w: 45,   r: 6 }, from: { w: 45,   r: 4 } },
+      { lift: 'Chest Fly',                   target: { w: 77.5, r: 7 }, from: { w: 75,   r: 7 } },
+    ] },
+    { tag: 'secondary', label: 'Pull', title: 'Lat Pulldown / V-grip Row', goals: [
+      { lift: 'Lat Pulldown',                target: { w: 105,  r: 5 }, from: { w: 100,  r: 5 } },
+      { lift: 'Seated Cable Row (V Grip)',   target: { w: 82.5, r: 8 }, from: { w: 82.5, r: 7 } },
+    ] },
+    { tag: 'nice', label: 'Legs', title: 'Leg Press', goals: [
+      { lift: 'Leg Press',                   target: { w: 177,  r: 8 }, from: { w: 177,  r: 7 } },
+    ] },
+  ],
 };
 
 // ========== PT SESSION BANK ==========
