@@ -196,13 +196,13 @@ function findChromium() {
   // plain HTML/SVG and so need their own presence checks). Replaced Running in 01/2027.
   await page.click('button.tab-button:has-text("Walking")');
   await settle();
-  failures.push(...await checkActiveTab('Walking', 4));
+  failures.push(...await checkActiveTab('Walking', 5));
   failures.push(...await page.evaluate(() => {
     const out = [];
     const q = (sel) => document.querySelectorAll('#walking ' + sel).length;
     if (q('.walk-hero .walk-ring svg') !== 1) out.push('Walking: goal ring missing from the hero');
     if (q('.walk-week .walk-day') !== 7) out.push('Walking: week strip does not show 7 days');
-    if (q('#walk-summary .inbody-kpi-card') < 6) out.push('Walking: expected 6 stat cards');
+    if (q('#walk-summary .inbody-kpi-card') < 7) out.push('Walking: expected 7 stat cards');
     const done = steps.filter(r => r.d < TODAY).length;
     if (q('.walk-heat .hm:not(.pad):not(.none)') !== done)
       out.push(`Walking: heatmap shows ${q('.walk-heat .hm:not(.pad):not(.none)')} days, steps[] has ${done} full days`);

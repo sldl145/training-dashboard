@@ -3306,6 +3306,8 @@ function buildWalk() {
   }
 
   const avg = (rows) => rows.length ? rows.reduce((s, r) => s + r.s, 0) / rows.length : null;
+  // Active minutes: Withings' own count of minutes moving at moderate or intense effort (`act`).
+  const avgAct = (rows) => rows.length ? Math.round(rows.reduce((s, r) => s + (r.act || 0), 0) / rows.length) : null;
 
   function ring(pct, size, stroke, cls) {
     const r = (size - stroke) / 2, c = 2 * Math.PI * r;
@@ -3392,6 +3394,8 @@ function buildWalk() {
     const bestDay = done.reduce((m, r) => r.s > m.s ? r : m, done[0]);
     const km = done.reduce((s, r) => s + (r.km || 0), 0);
     const delta = a7 != null && p7 != null ? a7 - p7 : null;
+    const act7 = avgAct(last7), actP7 = avgAct(prev7);
+    const actDelta = act7 != null && actP7 != null ? act7 - actP7 : null;
 
     const cards = [
       { label: "Current streak", value: st.cur, unit: st.cur === 1 ? "day" : "days", sub: st.cur ? "at or above goal" : "starts with the next goal day" },
@@ -3402,6 +3406,9 @@ function buildWalk() {
       { label: MON[+month.slice(5) - 1] + " so far", value: mRows.length ? mHits + " / " + mRows.length : "-", unit: mRows.length ? "days at goal" : "", sub: mRows.length ? "average " + fmt(avg(mRows)) + " a day" : "no full day yet" },
       { label: "Best day", value: fmt(bestDay.s), unit: "", sub: ddmmyyyy(bestDay.d) },
       { label: "Distance walked", value: fmt(km), unit: "km", sub: "since " + ddmmyyyy(done[0].d) },
+      { label: "Active minutes", value: act7 != null ? fmt(act7) : "-", unit: act7 != null ? "a day" : "",
+        change: actDelta != null ? { cls: actDelta >= 0 ? "positive" : "negative", text: (actDelta >= 0 ? "&#9650; +" : "&#9660; -") + fmt(Math.abs(actDelta)) + " min" } : null,
+        sub: "7-day average" + (actDelta != null ? ", vs the 7 days before" : "") },
     ];
     el.innerHTML = cards.map(c => `
     <div class="inbody-kpi-card">
@@ -3452,6 +3459,29 @@ function buildWalk() {
           tooltip: { callbacks: { title: (items) => ddmmyyyy(recent[items[0].dataIndex].d), label: (ctx) => ctx.dataset.label + ": " + fmt(ctx.parsed.y) } } },
         scales: { x: { grid: { display: false }, ticks: { font: { size: 10 }, maxTicksLimit: 12 } },
           y: { beginAtZero: true, ticks: { callback: kTick, font: { size: 10 } } } },
+      },
+    });
+
+    // 1b. Active minutes: how much of the day was spent moving at pace, not just how far.
+    const rollAct = recent.map(r => {
+      const w = done.filter(x => x.d > addDays(r.d, -7) && x.d <= r.d);
+      return w.length >= 4 ? avgAct(w) : null;
+    });
+    new Chart(card(container, "walkActiveChart", "Active minutes", "Last 60 full days - minutes Withings counted as moderate or intense movement. Steps say how far; this says how much of it was at pace. Gym sessions count too. Line = 7-day average."), {
+      data: {
+        labels: recent.map(r => ddmm(r.d)),
+        datasets: [
+          { type: "line", label: "7-day average", data: rollAct, borderColor: INK, borderWidth: 2, pointRadius: 0, tension: 0.3, spanGaps: true, order: 1 },
+          { type: "bar", label: "Active minutes", data: recent.map(r => r.act), backgroundColor: "#0d9488", borderRadius: 3, order: 2 },
+        ],
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } },
+          tooltip: { callbacks: { title: (items) => ddmmyyyy(recent[items[0].dataIndex].d), label: (ctx) => ctx.dataset.label + ": " + fmt(ctx.parsed.y) + " min" } } },
+        scales: { x: { grid: { display: false }, ticks: { font: { size: 10 }, maxTicksLimit: 12 } },
+          y: { beginAtZero: true, ticks: { font: { size: 10 } } } },
       },
     });
 
