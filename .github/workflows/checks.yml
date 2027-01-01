@@ -1,0 +1,37 @@
+# Runs the same two checks every Claude Code session runs before publishing, but on GitHub's
+# machines, so a bad publish is flagged even if a session forgot to run them.
+#
+# It does NOT block or delay publishing: GitHub Pages serves `main` the moment it is pushed.
+# A red cross here means "the page that just went live failed a check - look at it".
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # package-lock.json is not committed (see .gitignore), so `npm ci` and the npm cache
+      # are not available; a plain install of the one dev dependency is enough.
+      - run: npm install --no-audit --no-fund
+      - name: Data validation (scripts/validate.js)
+        run: node scripts/validate.js
+      - name: Install headless Chromium for the smoke test
+        run: npx playwright-core install --with-deps chromium
+      - name: Browser render check (scripts/smoke.js)
+        run: node scripts/smoke.js

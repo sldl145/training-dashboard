@@ -29,6 +29,7 @@ flowchart TD
         D3T --> D4["Targeted edits to index.html<br/>(TODAY bump, data appends, goals,<br/>PT session date into PT_BANK,<br/>arm tags on split-arm lifts)"]
         D4 --> D5["Checks: scripts/validate.js<br/>+ scripts/smoke.js (real browser)"]
         D5 --> D6["git push main — data track<br/>+ check off Decisions in Notion"]
+        D6 -.-> CI["GitHub re-runs both checks<br/>(safety net, reports after the publish)"]
     end
 
     CHAT["💬 Claude Chat (optional fallback)<br/>debrief on the go → writes Notion journal<br/>+ unchecked Decisions"] -.-> D3
@@ -41,7 +42,7 @@ flowchart TD
 
     subgraph DEVTRACK["Development track — never straight to main"]
         V1["Branch from current main<br/>+ targeted edits"] --> V2["Checks: validate.js<br/>+ smoke.js"]
-        V2 --> V3["Push branch, open PR<br/>with diff summary — session stops here"]
+        V2 --> V3["Push branch, open PR<br/>with diff summary — session stops here<br/>(GitHub re-runs the checks on the PR)"]
     end
 
     V3 --> MERGE{"Pawel reviews<br/>and merges"}
@@ -108,6 +109,7 @@ flowchart TD
 | `docs/DEPLOYMENT.md` | Hosting, publishing rules, troubleshooting |
 | `scripts/validate.js` | Data consistency + syntax + button wiring + TODAY freshness — must exit 0 |
 | `scripts/smoke.js` | Headless-Chromium render check of all four tabs — must pass |
+| `.github/workflows/checks.yml` | GitHub Action: re-runs validate + smoke on every push to `main` and every PR. Safety net only - it reports after the publish, it does not gate it |
 | `scripts/hevy-preflight.sh`, `scripts/withings-preflight.sh` | SessionStart probes — say whether Hevy / Withings are reachable and, if not, whose problem it is (`npm run preflight` runs both) |
 | `infra/withings-mcp/` | Source of the Cloudflare Worker that fronts the Withings API (deployed from the Cloudflare dashboard, not from this repo) |
 | `assets/` | Vendored Chart.js + html2pdf (page has no external dependencies) |
