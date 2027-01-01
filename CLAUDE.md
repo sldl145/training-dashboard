@@ -445,6 +445,10 @@ with the heavier single still in `sets` — only when the session note explicitl
   fails on any console/page error or undrawn chart. Must pass. (First run in a fresh
   container: `npm install` to get playwright-core; browsers are pre-installed at
   `/opt/pw-browsers` — never run `playwright install`.)
+- **GitHub runs both checks again by itself** (`.github/workflows/checks.yml`, since 01/2027) on
+  every push to `main` and every pull request. It is a safety net, not a gate: a push still
+  publishes immediately, and the session still runs both checks *before* pushing. A red cross
+  on a commit or PR means a check failed on GitHub's machine - investigate, never ignore.
 - `GOALS`, `EXERCISE_ORDER`, and other hand-edited data: eyeball the rendered page.
 - After pushing, the live page updates within ~a minute:
   https://sldl145.github.io/training-dashboard/ — spot-check the tab you touched.
