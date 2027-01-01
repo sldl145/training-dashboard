@@ -99,17 +99,17 @@
 <body>
 
 <h1>How to Update the Dashboard</h1>
-<p class="subtitle">The six workflows - gym session, daily weigh-in, tape measurement, body scan, run, month rollover. Everything happens from your phone. <a href="index.html">Back to the dashboard</a></p>
+<p class="subtitle">The six workflows - gym session, daily weigh-in, daily steps, tape measurement, body scan, month rollover. Everything happens from your phone. <a href="index.html">Back to the dashboard</a></p>
 
 <div class="start-here">
   <h2>Start here - every workflow begins the same way</h2>
   <div class="big">Open the Claude app &rarr; Code &rarr; new session on <b>training-dashboard</b></div>
   <ol>
     <li>Pick the <b>training-dashboard</b> environment (not Default) when starting the session.</li>
-    <li>Say what happened: <i>"update dashboard"</i>, <i>"new InBody scan"</i>, or <i>"log a run"</i>.</li>
+    <li>Say what happened: <i>"update dashboard"</i>, <i>"weight measurement completed"</i>, or <i>"new InBody scan"</i>.</li>
     <li>The session takes it from there - it will tell you if it needs anything.</li>
   </ol>
-  <div class="hint">One session can handle all three at once ("gym session done, and here's a run from yesterday"). Everything publishes to the live dashboard automatically at the end.</div>
+  <div class="hint">One session can handle several at once ("gym session done, and here's a new scan"). Everything publishes to the live dashboard automatically at the end.</div>
 </div>
 
 <!-- GYM -->
@@ -232,31 +232,31 @@
   </div></div>
 </div>
 
-<!-- RUN -->
+<!-- WALKING -->
 <div class="flow-section run">
-  <h2><span class="icon">&#127939;</span> Run</h2>
-  <div class="desc">Running tab - run log, pace and heart-rate trends, weekly volume</div>
-  <div class="you-bring"><b>You bring:</b> a screenshot of the workout summary from the Fitness app on your phone (the screen with distance, time, pace, heart rate). Attach it in the session chat.</div>
+  <h2><span class="icon">&#128694;</span> Daily Steps (Walking)</h2>
+  <div class="desc">Walking tab - daily goal ring, streaks, trends and a calendar of every day. Replaced the Running tab on 01/01/2027.</div>
+  <div class="you-bring"><b>You bring:</b> nothing. Walk, and let Withings count. Once a month, tell the session your daily step goal for the new month.</div>
 
   <div class="stage"><div class="num">1</div><div>
-    <div class="label">Run with the Apple Watch</div>
-    <div class="detail">Afterwards, open the Fitness app, find the workout, screenshot the summary.</div>
-    <span class="tag tag-you">You</span><span class="tag tag-apple">Apple Fitness</span>
+    <div class="label">Walk</div>
+    <div class="detail">Withings counts the steps. A day's total can keep changing until your device has synced with the Withings app, so yesterday may look low until it does.</div>
+    <span class="tag tag-you">You</span><span class="tag tag-withings">Withings</span>
   </div></div>
   <div class="stage"><div class="num">2</div><div>
-    <div class="label">Open a Code session &rarr; "log a run" + attach the screenshot</div>
-    <div class="detail">The session extracts distance, duration, pace, HR, elevation, calories, and classifies the run (easy / tempo / long / interval / race). Quick chat about how it felt.</div>
-    <span class="tag tag-you">You</span><span class="tag tag-code">Claude Code</span>
+    <div class="label">Any Code session picks them up automatically</div>
+    <div class="detail">There is no "log my steps" step. Whenever a session pulls your weigh-ins it pulls the steps too, and it re-reads the last seven days each time so that late-synced totals get corrected. Numbers are never typed in.</div>
+    <span class="tag tag-code">Claude Code</span><span class="tag tag-withings">Withings</span>
   </div></div>
   <div class="stage"><div class="num">3</div><div>
-    <div class="label">Written to the Notion Running Log</div>
-    <div class="detail">Entry with data, notes, and any flags (weekly volume jumps get flagged automatically). Duplicates skipped.</div>
-    <span class="tag tag-code">Claude Code</span><span class="tag tag-notion">Notion</span>
+    <div class="label">Dashboard updated &rarr; published</div>
+    <div class="detail">The ring, streaks, averages, charts and calendar all recompute by themselves; checks pass; live in ~60 seconds. Today's steps show as "so far" and do not count towards streaks or averages until the day is over.</div>
+    <span class="tag tag-code">Claude Code</span><span class="tag tag-live">Live dashboard</span>
   </div></div>
   <div class="stage"><div class="num">4</div><div>
-    <div class="label">Dashboard updated &rarr; published</div>
-    <div class="detail">KPI cards, charts and the run table all recompute automatically; checks pass; live in ~60 seconds. There is no race target - the half marathon was cancelled on 01/09/2026 and the tab is a plain log.</div>
-    <span class="tag tag-code">Claude Code</span><span class="tag tag-live">Live dashboard</span>
+    <div class="label">New month &rarr; new daily goal</div>
+    <div class="detail">At the first session of a month the session asks what your daily step goal is (January 2027: 15,000). Past months keep the goal they had.</div>
+    <span class="tag tag-you">You</span><span class="tag tag-code">Claude Code</span>
   </div></div>
 </div>
 

@@ -11,7 +11,7 @@ this repo IS the system now (see `docs/DEPLOYMENT.md`).
 
 ```
 training-dashboard/
-  index.html                      <- THE DASHBOARD (Training + InBody + Withings + Running tabs)
+  index.html                      <- THE DASHBOARD (Training + InBody + Withings + Walking tabs)
   CLAUDE.md                       <- Routing layer + workflow contract for sessions
   README.md                       <- System architecture diagram (keep current on workflow changes)
   assets/
@@ -23,7 +23,7 @@ training-dashboard/
   docs/
     GYM_DASHBOARD_INSTRUCTIONS.md <- THIS FILE
     DEBRIEF.md                    <- Post-session debrief conversation + Notion journal formats
-    RUNNING_TAB_SPEC.md           <- Running tab design specification
+    WALKING_TAB_SPEC.md           <- Walking tab specification (daily steps)
     DEPLOYMENT.md                 <- Hosting (GitHub Pages) + publishing details
 ```
 
@@ -172,14 +172,14 @@ Single self-contained HTML file (`index.html`):
 - **Chart.js 4.4.1** - vendored at `assets/chart.umd.min.js` (switched from CDN
   01/08/2026 so the page has zero runtime dependencies on external hosts).
 - **Vanilla JavaScript**, no framework. **CSS custom properties** for theming.
-- **Tabs:** Training, InBody, Withings, Running (Running: `docs/RUNNING_TAB_SPEC.md`;
+- **Tabs:** Training, InBody, Withings, Walking (Walking: `docs/WALKING_TAB_SPEC.md`;
   Withings: `docs/WITHINGS_SPEC.md`). InBody and Withings were one "Body Composition" tab
   until 10/09/2026; the InBody tab keeps the DOM id `body-comp`.
 
 ### HTML Structure
 
 ```
-<div class="tab-nav">  <- Tab buttons: Training | InBody | Withings | Running
+<div class="tab-nav">  <- Tab buttons: Training | InBody | Withings | Walking
 
 [Training Tab]
 <div id="summary">     <- Summary stat cards (auto-calculated)
@@ -193,8 +193,8 @@ Single self-contained HTML file (`index.html`):
 <div id="graveyard-section">  <- Collapsible retired exercises
 <div id="injury-log-section"> <- Collapsible injury history, grouped by muscle group
 
-[Running Tab]
-<div id="running-countdown"> ... <div id="running-table">  (see RUNNING_TAB_SPEC.md)
+[Walking Tab]  id="walking"
+<div id="walk-hero"> ... <div id="walk-heat">  (see WALKING_TAB_SPEC.md)
 
 [InBody Tab]  id="body-comp"
 <div id="dashboard">   <- InBody header, score hero, KPIs, 6 charts, scan table (exported to PDF)
@@ -209,16 +209,13 @@ Single self-contained HTML file (`index.html`):
 const exercises = { ... }   // Active exercise data (Training tab)
 const graveyard = { ... }   // Retired exercise data (preserved, not charted)
 const injuryLog = [ ... ]   // Injury history
-const runs = [ ... ]        // Running data
+const STEP_GOALS = { ... }  // Daily step goal per month (Walking tab)
+const steps = [ ... ]       // Daily steps from Withings (Walking tab)
 // const scans = [ ... ]    // InBody data - lives INSIDE initInBodyCharts(), not top level
 
 // THE ONLY constant to update each session:
 const TODAY = "YYYY-MM-DD"
 // Derived automatically - never edit: SEVEN_DAYS_AGO, fourWeeksAgo (isNew), subtitle, time span
-// Fixed race constants:
-const RACE_DATE = "2026-09-20"
-const TRAINING_START = "2026-01-11"
-const TARGET_FINISH_MIN/MAX = 120/130  // finish-time goal (min); pace bands derive from these
 ```
 
 Rendering is fully automatic from the data arrays. Two hand-edited constants steer it:
@@ -294,7 +291,7 @@ See CLAUDE.md for the full single-session workflow (debrief -> Notion -> data ->
 
 ### Setting Goals (start of month)
 Agreed with Pawel: Body Composition (PBF/SMM targets), Primary lifts (~4, weight x reps),
-Secondary lifts (2-3), Nice-to-have (tracked, no formal target), Cardio (running plan).
+Secondary lifts (2-3), Nice-to-have (tracked, no formal target), Walking (daily step goal -> `STEP_GOALS`).
 
 ### Updating Goals
 Goals live in the `GOALS` constant: `month` (`YYYY-MM`) and groups (`tag`, `label`, `title`,

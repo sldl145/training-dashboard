@@ -62,9 +62,8 @@ Traverse from the hub - never memorise monthly page IDs (they go stale).
 |--------|-------------|
 | Hevy (API or pasted export) | All lifting data - exercises, sets, weights, reps |
 | Notion Training Log | Previous journal entries, flags, decisions (child pages of the hub, one per month) |
-| Notion Running Log | All run entries (cumulative page `32bb42b1-9c89-8139-b344-c60aea4ce195`) |
+| Notion Running Log | Historical run entries (cumulative page `32bb42b1-9c89-8139-b344-c60aea4ce195`); no new entries since 01/01/2027 |
 | Notion InBody Scan Log | Body comp data (database - see GYM_DASHBOARD_INSTRUCTIONS.md) |
-| Apple Fitness screenshots | Run data - Pawel uploads, you extract the numbers |
 | `index.html` in this repo | The dashboard itself - Code sessions read/edit it directly |
 
 ## Dedup rule (before every Notion write)
@@ -75,7 +74,7 @@ Traverse from the hub - never memorise monthly page IDs (they go stale).
    which version to keep (or whether to add a correction entry).
 
 Check points: Training Log child pages (title `Session #XX - DD/MM/YYYY` or
-`Scan #XX - DD/MM/YYYY`), Running Log entries (heading `DD/MM/YYYY - [type] - [km] km`).
+`Scan #XX - DD/MM/YYYY`).
 
 ## Gym sessions → Training Log
 
@@ -140,25 +139,11 @@ Raw metrics live in the InBody Scan Log database, not the page body - reference 
 numbers in Analysis but don't duplicate the table. The scan image attaches to the
 database row.
 
-## Runs → Running Log
+## Runs
 
-Append to the cumulative Running Log page:
-
-```
----
-## DD/MM/YYYY - [type] - [distance] km
-
-**Data:** [distance] km | [duration] | [pace] /km | HR [avg]/[max] | Elev [m]
-
-**Notes:**
-How it felt, discussion highlights, any discomfort, leg status relative to gym.
-
-**Flags:**
-- Any signals worth tracking
-```
-
-Run types: easy, tempo, long, interval, race. Check weekly volume - flag if >10%
-increase (yellow) or >20% (red).
+Retired 01/01/2027: the Running tab was replaced by the Walking tab and runs are no longer
+logged. The Running Log page stays in Notion as the historical record. Daily steps need no
+debrief and no Notion write - see `docs/WALKING_TAB_SPEC.md`.
 
 ## Boundaries
 

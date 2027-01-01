@@ -46,7 +46,8 @@ refreshes them itself. It stores no readings. Source to be committed under
   one row per weigh-in (the Worker merges Withings' split groups on timestamp).
   `?days=N` is the alternative to `start`/`end`. Dates are Copenhagen-local.
 - `GET /api/activity?...` - daily steps / distance / active minutes / calories / HR zones.
-  Out of scope for this spec; available for a later Activity panel.
+  Feeds the Walking tab since 01/01/2027; schema and ingestion rule in
+  `docs/WALKING_TAB_SPEC.md`.
 - `GET /api/sleep?...` - empty; no sleep device.
 
 Environment requirement (same pattern as Hevy): the claude.ai/code environment must define
