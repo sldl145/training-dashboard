@@ -92,8 +92,8 @@ flowchart TD
   anything is published.
 - **Sessions explain as they go.** Pawel is learning git and the modelling alongside using
   the dashboard, so work is described in plain terms before it happens, decisions are stated
-  as decisions, and each session says what he should check — including the live render,
-  which a cloud session cannot reach.
+  as decisions, and each session says what he should check. A session confirms that the live file matches
+  what it pushed; how the page looks on his phone is his to judge.
 
 ## Repo map
 

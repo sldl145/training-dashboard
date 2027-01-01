@@ -40,7 +40,7 @@ refreshes them itself. It stores no readings. Source to be committed under
 - Auth: header `Authorization: Bearer $WITHINGS_TOKEN` - header only; the Worker does not
   accept the token in the URL (since 01/2027)
 - `GET /status` - connection health; `refresh_token_days_left_est` < 30 means Pawel must
-  re-run `/auth` in a browser (yearly chore; the preflight surfaces it). `/auth` asks for the
+  re-run `/auth` in a browser (rare - only after ~a year without a pull; the preflight surfaces it). `/auth` asks for the
   shared secret in a form before it goes on to Withings.
 - `GET /api/measures?start=YYYY-MM-DD&end=YYYY-MM-DD` - all measurement rows, newest first,
   one row per weigh-in (the Worker merges Withings' split groups on timestamp).
