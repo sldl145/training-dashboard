@@ -192,10 +192,23 @@ function findChromium() {
   failures.push(...await chartsAtRest('Training after range changes'));
   failures.push(...await checkDrift('Training after range changes'));
 
-  // Tab 2: Running
-  await page.click('button.tab-button:has-text("Running")');
+  // Tab 2: Walking (4 charts + goal rings, stat cards and the calendar heatmap, which are
+  // plain HTML/SVG and so need their own presence checks). Replaced Running in 01/2027.
+  await page.click('button.tab-button:has-text("Walking")');
   await settle();
-  failures.push(...await checkActiveTab('Running', 4));
+  failures.push(...await checkActiveTab('Walking', 4));
+  failures.push(...await page.evaluate(() => {
+    const out = [];
+    const q = (sel) => document.querySelectorAll('#walking ' + sel).length;
+    if (q('.walk-hero .walk-ring svg') !== 1) out.push('Walking: goal ring missing from the hero');
+    if (q('.walk-week .walk-day') !== 7) out.push('Walking: week strip does not show 7 days');
+    if (q('#walk-summary .stat-card') < 6) out.push('Walking: expected 6 stat cards');
+    const done = steps.filter(r => r.d < TODAY).length;
+    if (q('.walk-heat .hm:not(.pad):not(.none)') !== done)
+      out.push(`Walking: heatmap shows ${q('.walk-heat .hm:not(.pad):not(.none)')} days, steps[] has ${done} full days`);
+    if (/NaN|undefined|Infinity/.test(document.getElementById('walking').innerText)) out.push('Walking: NaN/undefined in the rendered text');
+    return out;
+  }));
 
   // Tab 3: Withings (6 charts) - its own tab since 10/09/2026, and deliberately opened
   // BEFORE InBody: both are built by initInBodyCharts, and opening Withings first once

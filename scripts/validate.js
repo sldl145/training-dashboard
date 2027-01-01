@@ -25,7 +25,8 @@ function extract(name, next) {
 }
 eval(extract('exercises', '// ========== GRAVEYARD'));
 eval(extract('graveyard', '// ========== HELPERS'));
-eval(extract('runs', 'function formatPace'));
+eval(extract('STEP_GOALS', 'const steps = '));
+eval(extract('steps', 'function buildWalk'));
 eval(extract('tape', '// ========== WITHINGS WEIGH-INS'));
 eval(extract('weighins', '// ========== DATA =========='));
 eval(extract('scans', 'const labels = scans'));
@@ -71,13 +72,20 @@ for (const [name, ex] of Object.entries(graveyard)) {
   if (!ex.lastSession) warnings.push(`graveyard ${name}: missing lastSession`);
 }
 
-let prevRun = '';
-runs.forEach(r => {
-  if (r.date < prevRun) errors.push(`runs: date out of order: ${r.date} after ${prevRun}`);
-  prevRun = r.date;
-  const calc = Math.round(r.durationSec / r.distance);
-  if (Math.abs(calc - r.avgPaceSec) > 2)
-    errors.push(`run ${r.date}: avgPaceSec ${r.avgPaceSec} but duration/distance = ${calc}`);
+// Walking tab: steps[] comes from the Worker's /api/activity, one row per calendar day.
+let prevStep = '';
+steps.forEach(r => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.d || '')) { errors.push(`steps: bad date ${JSON.stringify(r.d)}`); return; }
+  if (r.d <= prevStep) errors.push(`steps: ${r.d} is out of order or duplicated (after ${prevStep})`);
+  prevStep = r.d;
+  if (!Number.isInteger(r.s) || r.s < 0) errors.push(`steps ${r.d}: s must be a whole number >= 0, got ${r.s}`);
+  if (r.s > 80000) warnings.push(`steps ${r.d}: ${r.s} steps is implausibly high - check the pull`);
+  if (typeof r.km !== 'number' || r.km < 0) errors.push(`steps ${r.d}: km must be a number >= 0`);
+  if (!Number.isInteger(r.act) || r.act < 0) errors.push(`steps ${r.d}: act (active minutes) must be a whole number >= 0`);
+});
+Object.entries(STEP_GOALS).forEach(([m, g]) => {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) errors.push(`STEP_GOALS: key "${m}" is not YYYY-MM`);
+  if (!Number.isInteger(g) || g < 1000 || g > 60000) errors.push(`STEP_GOALS ${m}: ${g} is not a plausible daily step goal`);
 });
 
 const parseScan = s => { const [dd, mm, yy] = s.date.split('/'); return `${yy}-${mm}-${dd}`; };
@@ -210,7 +218,6 @@ for (const [name, ex] of Object.entries(exercises)) {
     if (tagged.length && tagged.length !== sets.length) errors.push(`${name} ${d.date}: ${tagged.length} of ${sets.length} sets carry an arm - tag every set or none`);
   });
 }
-runs.forEach(r => { if (!isNum(r.distance) || !isNum(r.durationSec) || !isNum(r.avgPaceSec)) errors.push(`run ${r.date}: non-numeric distance/duration/pace`); });
 scans.forEach(s => { ['score', 'weight', 'smm', 'bfm', 'pbf', 'bmi'].forEach(k => { if (!isNum(s[k])) errors.push(`scan ${s.date}: non-numeric ${k}`); }); });
 
 // ---- e1RM figures quoted in notes must match the dashboard's own formula ----
@@ -251,15 +258,15 @@ onclickFns.forEach(fn => {
   if (!topLevel && !onWindow) errors.push(`button "${fn}" points at a function the page cannot reach`);
 });
 
-// TODAY must not be stale vs the newest data point (lifts or runs)
+// TODAY must not be stale vs the newest data point (lifts or steps)
 const today = (src.match(/const TODAY = "(\d{4}-\d{2}-\d{2})"/) || [])[1];
 const newest = [
   ...Object.values(exercises).flatMap(e => e.data.map(d => d.date)),
-  ...runs.map(r => r.date),
+  ...steps.map(r => r.d),
 ].sort().pop();
 if (today && newest > today) errors.push(`TODAY (${today}) is older than the newest data point (${newest}) - bump it`);
 
 warnings.forEach(w => console.log('warn: ' + w));
 errors.forEach(e => console.error('ERROR: ' + e));
-console.log(`\n${Object.keys(exercises).length} exercises, ${Object.keys(graveyard).length} graveyard, ${runs.length} runs, ${scans.length} scans, ${weighins.length} weigh-ins, ${tape.length} tape - ${errors.length} error(s), ${warnings.length} warning(s)`);
+console.log(`\n${Object.keys(exercises).length} exercises, ${Object.keys(graveyard).length} graveyard, ${steps.length} step days, ${scans.length} scans, ${weighins.length} weigh-ins, ${tape.length} tape - ${errors.length} error(s), ${warnings.length} warning(s)`);
 process.exit(errors.length ? 1 : 0);

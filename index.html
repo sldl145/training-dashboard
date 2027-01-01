@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Training, Body Composition & Running Dashboard - Pawel</title>
+<title>Training, Body Composition & Walking Dashboard - Pawel</title>
 <script src="assets/chart.umd.min.js"></script>
 <script src="assets/html2pdf.bundle.min.js"></script>
 <style>
@@ -118,7 +118,7 @@
     grid-template-columns: repeat(auto-fit, minmax(580px, 1fr));
     gap: 16px;
   }
-  /* Lift charts: one per row on a shared time axis (10/09/2026). The Running tab keeps
+  /* Lift charts: one per row on a shared time axis (10/09/2026). The Walking tab keeps
      the two-column .chart-grid. */
   .chart-grid.lifts { grid-template-columns: 1fr; }
   .chart-card .chart-box { position: relative; height: 300px; }
@@ -337,167 +337,58 @@
     font-size: 0.9em;
   }
 
-  /* ========== RUNNING TAB STYLES ========== */
-  .countdown-hero {
-    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-    border-radius: 12px;
-    padding: 28px 32px;
-    color: white;
-    margin-bottom: 28px;
+  /* ========== WALKING TAB STYLES ========== */
+  /* Replaced the Running tab on 01/2027 (Pawel's call). Motivation first: goal rings,
+     streaks, then trends. Greens only - the rest of the page keeps blue for lifting. */
+  .walk-hero {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    border-radius: 14px;
+    padding: 26px 30px;
+    color: #fff;
+    margin-bottom: 18px;
     box-shadow: var(--shadow-lg);
-  }
-  .countdown-hero h2 { font-size: 1.1em; font-weight: 700; margin-bottom: 4px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
-  .countdown-hero .weeks { font-size: 2.8em; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; }
-  .countdown-hero .race-info { font-size: 0.85em; opacity: 0.8; }
-  .countdown-progress {
-    background: rgba(255,255,255,0.2);
-    border-radius: 8px;
-    height: 10px;
-    margin-top: 16px;
-    overflow: hidden;
-  }
-  .countdown-progress-bar {
-    background: rgba(255,255,255,0.9);
-    height: 100%;
-    border-radius: 8px;
-    transition: width 0.5s;
-  }
-  .run-type-badge {
-    display: inline-block;
-    font-size: 0.7em;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-  }
-  .run-type-easy { background: #dcfce7; color: #166534; }
-  .run-type-tempo { background: #fef3c7; color: #92400e; }
-  .run-type-long { background: #dbeafe; color: #1e40af; }
-  .run-type-interval { background: #ede9fe; color: #5b21b6; }
-  .run-type-race { background: #fee2e2; color: #991b1b; }
-
-  /* Readiness Score */
-  .readiness-panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 28px;
-    box-shadow: var(--shadow);
     display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 28px;
+    grid-template-columns: auto 1fr;
+    gap: 30px;
     align-items: center;
   }
-  .readiness-gauge {
-    text-align: center;
-  }
-  .readiness-gauge .score {
-    font-size: 3.2em;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .readiness-gauge .score-label {
-    font-size: 0.75em;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 600;
-    margin-top: 4px;
-  }
-  .readiness-gauge .confidence {
-    font-size: 0.78em;
-    margin-top: 8px;
-    padding: 3px 10px;
-    border-radius: 12px;
-    display: inline-block;
-    font-weight: 600;
-  }
-  .readiness-components {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-  }
-  .readiness-bar-card {
-    padding: 10px 14px;
-    background: #f7f6f3;
-    border-radius: 8px;
-  }
-  .readiness-bar-card .bar-label {
-    font-size: 0.72em;
-    color: var(--muted);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .readiness-bar-track {
-    background: #e5e7eb;
-    border-radius: 6px;
-    height: 8px;
-    overflow: hidden;
-  }
-  .readiness-bar-fill {
-    height: 100%;
-    border-radius: 6px;
-    transition: width 0.5s;
-  }
-
-  /* Alerts */
-  .alert-card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    font-size: 0.88em;
-  }
-  .alert-card .alert-icon { font-size: 1.4em; flex-shrink: 0; margin-top: 2px; }
-  .alert-card.alert-green { border-left: 4px solid var(--green); }
-  .alert-card.alert-yellow { border-left: 4px solid var(--orange); }
-  .alert-card.alert-red { border-left: 4px solid var(--red); }
-  .alert-card .alert-title { font-weight: 700; margin-bottom: 2px; }
-  .alert-card .alert-body { color: var(--muted); font-size: 0.92em; }
-
-  /* Weekly suggestion */
-  .weekly-suggestion {
-    background: var(--card);
-    border: 2px dashed var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 28px;
-  }
-  .weekly-suggestion h3 {
-    font-size: 0.82em;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-  .weekly-targets {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-  }
-  .weekly-target-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    background: #f7f6f3;
-    border-radius: 8px;
-    font-size: 0.85em;
-  }
-  .weekly-target-item .target-label { color: var(--muted); font-weight: 600; }
-  .weekly-target-item .target-value { font-weight: 700; }
+  .walk-ring { position: relative; width: 176px; height: 176px; }
+  .walk-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .walk-ring .ring-bg { fill: none; stroke: rgba(255,255,255,0.18); }
+  .walk-ring .ring-fg { fill: none; stroke: #fff; stroke-linecap: round; }
+  .walk-ring .ring-fg.hit { stroke: #bbf7d0; }
+  .walk-ring .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .walk-ring .ring-steps { font-size: 2em; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .walk-ring .ring-sub { font-size: 0.72em; opacity: 0.85; margin-top: 5px; }
+  .walk-hero-side h2 { font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.85; margin-bottom: 4px; }
+  .walk-hero-side .headline { font-size: 1.55em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 4px; }
+  .walk-hero-side .subline { font-size: 0.86em; opacity: 0.88; margin-bottom: 16px; }
+  .walk-week { display: grid; grid-template-columns: repeat(7, minmax(0, 68px)); gap: 12px; }
+  .walk-day { text-align: center; font-size: 0.68em; font-weight: 600; letter-spacing: 0.3px; }
+  .walk-day svg { width: 100%; height: auto; display: block; transform: rotate(-90deg); margin-bottom: 4px; }
+  .walk-day .ring-bg { fill: none; stroke: rgba(255,255,255,0.18); }
+  .walk-day .ring-fg { fill: none; stroke: #fff; stroke-linecap: round; }
+  .walk-day .ring-fg.hit { stroke: #bbf7d0; }
+  .walk-day.future { opacity: 0.45; }
+  .walk-day.today .day-name { text-decoration: underline; text-underline-offset: 3px; }
+  .walk-day .day-val { opacity: 0.8; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .walk-note { color: var(--muted); font-size: 0.74em; margin: -6px 0 18px; }
+  .stat-card.walk-streak .value { color: #059669; }
+  .walk-heat-card { margin-top: 16px; }
+  .walk-heat-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .walk-heat { display: grid; grid-auto-flow: column; grid-template-rows: 16px repeat(7, 15px); grid-auto-columns: 15px; grid-template-columns: 30px; gap: 3px; font-size: 0.62em; color: var(--muted); width: max-content; }
+  .walk-heat .hm-month { white-space: nowrap; overflow: visible; line-height: 16px; }
+  .walk-heat .hm-dow { padding-right: 4px; line-height: 15px; text-align: right; width: 26px; }
+  .walk-heat .hm { border-radius: 3px; background: #eceae4; }
+  .walk-heat .hm.l1 { background: #d1fae5; }
+  .walk-heat .hm.l2 { background: #86efac; }
+  .walk-heat .hm.l3 { background: #34d399; }
+  .walk-heat .hm.l4 { background: #059669; }
+  .walk-heat .hm.l5 { background: #064e3b; }
+  .walk-heat .hm.none { background: transparent; border: 1px dashed var(--border); }
+  .walk-heat .hm.pad { background: transparent; }
+  .walk-heat-key { display: flex; align-items: center; gap: 5px; font-size: 0.7em; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+  .walk-heat-key i { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
 
   /* ========== EXERCISE COLLAPSIBLE + SET DETAIL ROWS ========== */
   .exercise-toggle {
@@ -800,24 +691,15 @@
   @media (max-width: 900px) {
     .inbody-charts-grid { grid-template-columns: 1fr; }
     .inbody-kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .readiness-panel { grid-template-columns: 1fr !important; text-align: center; }
-    .readiness-gauge { margin-bottom: 8px; }
-    .readiness-components { grid-template-columns: 1fr 1fr; }
   }
 
   @media (max-width: 700px) {
     .chart-grid { grid-template-columns: 1fr; }
     body { padding: 14px; }
     .tab-button { padding: 10px 14px; font-size: 0.78em; letter-spacing: 0.3px; }
-    .countdown-hero { padding: 20px; }
-    .countdown-hero .weeks { font-size: 2em; }
-    .countdown-hero .race-info { font-size: 0.78em; }
-    .readiness-panel { padding: 16px; }
-    .readiness-gauge .score { font-size: 2.4em; }
-    .readiness-components { grid-template-columns: 1fr; }
-    .weekly-targets { grid-template-columns: 1fr; }
-    .alert-card { padding: 12px 14px; font-size: 0.82em; }
     .summary-row { grid-template-columns: repeat(2, 1fr); }
+    .walk-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 22px 16px; gap: 18px; }
+    .walk-week { gap: 6px; justify-content: center; }
     .goals-grid { grid-template-columns: 1fr; }
     .table-section table { font-size: 0.75em; }
     .table-section th, .table-section td { padding: 6px 8px; white-space: nowrap; }
@@ -832,7 +714,7 @@
 </head>
 <body>
 
-<h1>Training, Body Composition & Running Dashboard</h1>
+<h1>Training, Body Composition & Walking Dashboard</h1>
 <p class="subtitle" id="subtitle"></p>
 <p class="subtitle" style="margin-top:-16px;"><a href="workflows.html" style="color:var(--accent);text-decoration:none;">How to update this dashboard &rarr;</a></p>
 
@@ -841,7 +723,7 @@
   <button class="tab-button active" onclick="switchTab('training', this)">Training</button>
   <button class="tab-button" onclick="switchTab('body-comp', this)">InBody</button>
   <button class="tab-button" onclick="switchTab('withings', this)">Withings</button>
-  <button class="tab-button" onclick="switchTab('running', this)">Running</button>
+  <button class="tab-button" onclick="switchTab('walking', this)">Walking</button>
 </div>
 
 <!-- Training Tab -->
@@ -855,11 +737,13 @@
   <div class="table-section" id="injury-log-section"></div>
 </div>
 
-<!-- Running Tab -->
-<div id="running" class="tab-content">
-  <div class="summary-row" id="running-summary"></div>
-  <div class="chart-grid" id="running-charts"></div>
-  <div class="table-section" id="running-table"></div>
+<!-- Walking Tab -->
+<div id="walking" class="tab-content">
+  <div id="walk-hero"></div>
+  <div class="walk-note" id="walk-note"></div>
+  <div class="summary-row" id="walk-summary"></div>
+  <div class="chart-grid" id="walk-charts"></div>
+  <div id="walk-heat"></div>
 </div>
 
 <!-- Withings Tab (daily home weigh-ins). Its own tab since 10/09/2026, Pawel's call: Withings
@@ -1063,7 +947,7 @@
 <script>
 // ========== TAB SWITCHING ==========
 let inbodyInitialized = false;
-let runningInitialized = false;
+let walkingInitialized = false;
 
 function switchTab(tabName, btn) {
   // Hide all tabs
@@ -1083,10 +967,10 @@ function switchTab(tabName, btn) {
     inbodyInitialized = true;
   }
 
-  // Initialize Running charts on first switch to running tab
-  if (tabName === 'running' && !runningInitialized) {
-    initRunningTab();
-    runningInitialized = true;
+  // Build the Walking tab on first switch to it
+  if (tabName === 'walking' && !walkingInitialized) {
+    initWalkingTab();
+    walkingInitialized = true;
   }
 }
 
@@ -3228,291 +3112,449 @@ renderGraveyard();
 renderInjuryLog();
 
 
-// ========== RUNNING TAB ==========
+// ========== WALKING TAB ==========
+// Replaced the Running tab in 01/2027 (Pawel's call: he is walking, not running). Source:
+// the withings-mcp Worker's /api/activity - daily totals from the Withings account, never
+// hand-typed. Spec: docs/WALKING_TAB_SPEC.md.
+//
+// steps[]: one row per calendar day, sorted. d = date, s = steps, km = distance,
+// act = active minutes. A day Withings has no row for is simply absent (a gap), not a zero.
+// A row dated TODAY is a part-day reading taken when the session pulled it: it is shown as
+// "so far" and kept out of every average, streak and chart.
+//
+// STEP_GOALS: the daily step goal per month, hand-edited like GOALS. A month without an
+// entry is judged against the most recent goal set on or before TODAY (the "yardstick"),
+// so history can be read against the current target; the tab says so on the page.
+const STEP_GOALS = {
+  "2027-01": 15000,
+};
 
-const runs = [
-  { date: "2026-01-11", distance: 5.56, durationSec: 2245, avgPaceSec: 403, avgHR: 156, maxHR: 180, elevation: null, calories: 502, type: "easy", notes: "First tracked run. Treadmill at SATS." },
-  { date: "2026-01-15", distance: 5.49, durationSec: 2133, avgPaceSec: 388, avgHR: 156, maxHR: 175, elevation: null, calories: 473, type: "easy", notes: "Treadmill. Pace improved 15 sec/km vs first run." },
-  { date: "2026-01-24", distance: 5.60, durationSec: 2169, avgPaceSec: 387, avgHR: 151, maxHR: 173, elevation: null, calories: 472, type: "easy", notes: "Treadmill. HR 5 bpm lower at similar pace - early aerobic adaptation." },
-  { date: "2026-02-05", distance: 6.40, durationSec: 2327, avgPaceSec: 364, avgHR: 166, maxHR: 179, elevation: null, calories: 558, type: "easy", notes: "Biggest jump in distance (+0.8 km) and pace (23 sec/km faster)." },
-  { date: "2026-03-08", distance: 7.18, durationSec: 2225, avgPaceSec: 310, avgHR: 180, maxHR: 193, elevation: null, calories: 585, type: "easy", notes: "First outdoor run. Splits: 5:19, 4:56, 5:00, 5:07, 5:04. Hamstring fine." },
-  { date: "2026-03-22", distance: 10.0, durationSec: 3288, avgPaceSec: 328, avgHR: 180, maxHR: null, elevation: null, calories: 962, type: "easy", notes: "First 10 km. 47% of half marathon distance. Projects to ~1:55 finish." },
-  { date: "2026-08-28", distance: 4.82, durationSec: 1507, avgPaceSec: 312, avgHR: 196, maxHR: 204, elevation: 13, calories: 432, type: "tempo", notes: "First run in 159 days (last 22/03/2026). Faelledparken, outdoor, effort rated 9/10 All Out. **Highest heart rate in the record - 196 avg, 204 max.** 08/03/2026 ran a near-identical 5:10 /km for 7.18 km at 180 avg / 193 max, so the same pace now costs +16 bpm over two thirds of the distance. Splits climbed 185, 195, 198, 200, 201 with no plateau. Cadence 156 spm, 301 W avg. **Half marathon cancelled on Pawel's call, 01/09/2026**, on this reading: 19 days out, 4.82 km against 21.1 km, and a lifetime longest run of 10.0 km in March. Running continues as logged training with no race target. Cardiac screening remains recommended and unactioned since 05/02/2026." }
+const steps = [
+  { d: "2026-08-20", s: 16734, km: 13.93, act: 89 },
+  { d: "2026-08-21", s: 20834, km: 17.83, act: 139 },
+  { d: "2026-08-22", s: 18910, km: 16.7, act: 215 },
+  { d: "2026-08-23", s: 22291, km: 19.49, act: 197 },
+  { d: "2026-08-24", s: 18588, km: 15.4, act: 154 },
+  { d: "2026-08-25", s: 23578, km: 20.71, act: 180 },
+  { d: "2026-08-26", s: 18547, km: 15.95, act: 188 },
+  { d: "2026-08-27", s: 23114, km: 20.6, act: 173 },
+  { d: "2026-08-28", s: 23559, km: 20.84, act: 149 },
+  { d: "2026-08-29", s: 21555, km: 16.99, act: 139 },
+  { d: "2026-08-30", s: 7099, km: 5.47, act: 74 },
+  { d: "2026-08-31", s: 23367, km: 20.21, act: 155 },
+  { d: "2026-09-01", s: 17408, km: 15.01, act: 186 },
+  { d: "2026-09-02", s: 20882, km: 18.45, act: 126 },
+  { d: "2026-09-03", s: 17686, km: 14.94, act: 185 },
+  { d: "2026-09-04", s: 24143, km: 20.03, act: 116 },
+  { d: "2026-09-05", s: 23487, km: 20.89, act: 170 },
+  { d: "2026-09-06", s: 18427, km: 14.77, act: 197 },
+  { d: "2026-09-07", s: 22560, km: 19.92, act: 155 },
+  { d: "2026-09-08", s: 18932, km: 15.82, act: 177 },
+  { d: "2026-09-09", s: 22073, km: 19.94, act: 164 },
+  { d: "2026-09-10", s: 19938, km: 16.26, act: 161 },
+  { d: "2026-09-11", s: 24903, km: 22.01, act: 175 },
+  { d: "2026-09-12", s: 20736, km: 17.19, act: 186 },
+  { d: "2026-09-13", s: 20714, km: 18.79, act: 165 },
+  { d: "2026-09-14", s: 18914, km: 16.34, act: 152 },
+  { d: "2026-09-15", s: 21217, km: 18.34, act: 156 },
+  { d: "2026-09-16", s: 20414, km: 17.06, act: 184 },
+  { d: "2026-09-17", s: 23319, km: 20.07, act: 151 },
+  { d: "2026-09-18", s: 24746, km: 21.48, act: 169 },
+  { d: "2026-09-19", s: 16630, km: 13.47, act: 173 },
+  { d: "2026-09-20", s: 30720, km: 25.43, act: 169 },
+  { d: "2026-09-21", s: 19107, km: 16.81, act: 163 },
+  { d: "2026-09-22", s: 26355, km: 23.94, act: 193 },
+  { d: "2026-09-23", s: 16659, km: 14.35, act: 166 },
+  { d: "2026-09-24", s: 21059, km: 18.08, act: 134 },
+  { d: "2026-09-25", s: 19027, km: 17.15, act: 114 },
+  { d: "2026-09-26", s: 21181, km: 17.05, act: 247 },
+  { d: "2026-09-27", s: 8124, km: 6.37, act: 23 },
+  { d: "2026-09-28", s: 1862, km: 1.53, act: 2 },
+  { d: "2026-09-29", s: 6483, km: 5.5, act: 73 },
+  { d: "2026-09-30", s: 20348, km: 18.05, act: 112 },
+  { d: "2026-10-01", s: 20617, km: 17.25, act: 181 },
+  { d: "2026-10-02", s: 19072, km: 15.75, act: 117 },
+  { d: "2026-10-03", s: 17161, km: 13.53, act: 90 },
+  { d: "2026-10-04", s: 21104, km: 16.46, act: 142 },
+  { d: "2026-10-05", s: 12494, km: 9.81, act: 15 },
+  { d: "2026-10-06", s: 11772, km: 9.12, act: 14 },
+  { d: "2026-10-07", s: 19121, km: 15.75, act: 190 },
+  { d: "2026-10-08", s: 18914, km: 16.15, act: 100 },
+  { d: "2026-10-09", s: 22279, km: 19.55, act: 139 },
+  { d: "2026-10-10", s: 12919, km: 10.42, act: 68 },
+  { d: "2026-10-11", s: 8383, km: 6.47, act: 2 },
+  { d: "2026-10-12", s: 18660, km: 16.36, act: 125 },
+  { d: "2026-10-13", s: 20489, km: 17.56, act: 170 },
+  { d: "2026-10-14", s: 23690, km: 20.66, act: 194 },
+  { d: "2026-10-15", s: 11165, km: 8.79, act: 105 },
+  { d: "2026-10-16", s: 21690, km: 19.81, act: 153 },
+  { d: "2026-10-17", s: 18835, km: 16.07, act: 171 },
+  { d: "2026-10-18", s: 0, km: 0, act: 0 },
+  { d: "2026-10-19", s: 17340, km: 14.43, act: 115 },
+  { d: "2026-10-20", s: 18025, km: 15.03, act: 64 },
+  { d: "2026-10-21", s: 15814, km: 12.57, act: 65 },
+  { d: "2026-10-22", s: 13492, km: 10.51, act: 48 },
+  { d: "2026-10-23", s: 9502, km: 7.63, act: 36 },
+  { d: "2026-10-24", s: 14427, km: 11.3, act: 136 },
+  { d: "2026-10-25", s: 14365, km: 11.4, act: 93 },
+  { d: "2026-10-26", s: 11618, km: 8.98, act: 81 },
+  { d: "2026-10-27", s: 18000, km: 15.91, act: 114 },
+  { d: "2026-10-28", s: 16572, km: 14.9, act: 114 },
+  { d: "2026-10-29", s: 23165, km: 20.34, act: 133 },
+  { d: "2026-10-30", s: 21691, km: 18.88, act: 150 },
+  { d: "2026-10-31", s: 0, km: 0, act: 0 },
+  { d: "2026-11-01", s: 7013, km: 5.58, act: 24 },
+  { d: "2026-11-02", s: 13479, km: 10.35, act: 22 },
+  { d: "2026-11-03", s: 14242, km: 11.24, act: 44 },
+  { d: "2026-11-04", s: 14051, km: 11, act: 37 },
+  { d: "2026-11-05", s: 14091, km: 11, act: 85 },
+  { d: "2026-11-06", s: 14094, km: 10.81, act: 114 },
+  { d: "2026-11-07", s: 39631, km: 30.3, act: 564 },
+  { d: "2026-11-08", s: 11738, km: 9.07, act: 23 },
+  { d: "2026-11-09", s: 12258, km: 9.48, act: 44 },
+  { d: "2026-11-10", s: 10757, km: 8.52, act: 9 },
+  { d: "2026-11-11", s: 35508, km: 27.84, act: 368 },
+  { d: "2026-11-12", s: 40953, km: 31.32, act: 609 },
+  { d: "2026-11-13", s: 26441, km: 23.62, act: 237 },
+  { d: "2026-11-14", s: 26861, km: 20.66, act: 287 },
+  { d: "2026-11-15", s: 10494, km: 10.94, act: 62 },
+  { d: "2026-11-16", s: 20905, km: 17.64, act: 139 },
+  { d: "2026-11-17", s: 12634, km: 11.52, act: 106 },
+  { d: "2026-11-21", s: 10007, km: 7.83, act: 31 },
+  { d: "2026-11-22", s: 7730, km: 6.08, act: 51 },
+  { d: "2026-11-23", s: 14725, km: 11.39, act: 121 },
+  { d: "2026-11-24", s: 9164, km: 7.15, act: 36 },
+  { d: "2026-11-25", s: 3877, km: 3.1, act: 33 },
+  { d: "2026-11-26", s: 14249, km: 11.13, act: 66 },
+  { d: "2026-11-27", s: 15791, km: 12.26, act: 34 },
+  { d: "2026-11-28", s: 5365, km: 4.21, act: 20 },
+  { d: "2026-11-29", s: 11862, km: 9.63, act: 74 },
+  { d: "2026-11-30", s: 10333, km: 8.08, act: 40 },
+  { d: "2026-12-01", s: 5066, km: 4.15, act: 30 },
+  { d: "2026-12-02", s: 11558, km: 9.02, act: 80 },
+  { d: "2026-12-03", s: 8540, km: 6.88, act: 27 },
+  { d: "2026-12-04", s: 12179, km: 10.5, act: 70 },
+  { d: "2026-12-05", s: 16225, km: 13.22, act: 150 },
+  { d: "2026-12-06", s: 3085, km: 2.45, act: 2 },
+  { d: "2026-12-07", s: 11172, km: 8.75, act: 57 },
+  { d: "2026-12-08", s: 7107, km: 5.59, act: 107 },
+  { d: "2026-12-09", s: 9175, km: 7.23, act: 9 },
+  { d: "2026-12-10", s: 13385, km: 10.51, act: 119 },
+  { d: "2026-12-11", s: 8701, km: 6.81, act: 31 },
+  { d: "2026-12-12", s: 20002, km: 15.5, act: 183 },
+  { d: "2026-12-13", s: 11260, km: 8.95, act: 32 },
+  { d: "2026-12-14", s: 11298, km: 8.93, act: 102 },
+  { d: "2026-12-15", s: 13210, km: 10.5, act: 47 },
+  { d: "2026-12-16", s: 14108, km: 11.01, act: 113 },
+  { d: "2026-12-17", s: 14163, km: 12.11, act: 122 },
+  { d: "2026-12-18", s: 10710, km: 8.36, act: 47 },
+  { d: "2026-12-19", s: 18022, km: 14.56, act: 186 },
+  { d: "2026-12-20", s: 10568, km: 8.76, act: 42 },
+  { d: "2026-12-21", s: 9925, km: 7.71, act: 107 },
+  { d: "2026-12-22", s: 1237, km: 1.02, act: 1 },
+  { d: "2026-12-23", s: 7399, km: 5.68, act: 71 },
+  { d: "2026-12-24", s: 10218, km: 8.13, act: 41 },
+  { d: "2026-12-25", s: 2484, km: 1.94, act: 26 },
+  { d: "2026-12-26", s: 4444, km: 3.58, act: 75 },
+  { d: "2026-12-27", s: 10624, km: 9.07, act: 55 },
+  { d: "2026-12-28", s: 3999, km: 3.08, act: 22 },
+  { d: "2026-12-29", s: 18263, km: 15.46, act: 137 },
+  { d: "2026-12-30", s: 19862, km: 15.54, act: 207 },
+  { d: "2026-12-31", s: 103, km: 0.08, act: 0 },
 ];
 
-function formatPace(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return m + ":" + String(s).padStart(2, "0");
-}
+function buildWalk() {
+  const DAY = 86400000;
+  const toTs = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+  const toStr = (ts) => new Date(ts).toISOString().slice(0, 10);
+  const addDays = (d, n) => toStr(toTs(d) + n * DAY);
+  const dow = (d) => (new Date(toTs(d)).getUTCDay() + 6) % 7;          // Mon = 0 .. Sun = 6
+  const mondayOf = (d) => addDays(d, -dow(d));
+  const fmt = (n) => Math.round(n).toLocaleString("en-GB");
+  const ddmm = (d) => d.slice(8, 10) + "/" + d.slice(5, 7);
+  const ddmmyyyy = (d) => ddmm(d) + "/" + d.slice(0, 4);
+  const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-function formatDuration(sec) {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-  return m + ":" + String(s).padStart(2, "0");
-}
+  // The goal a day is judged against: its own month's, else the current yardstick.
+  function yardstick() {
+    const keys = Object.keys(STEP_GOALS).filter(k => k <= TODAY.slice(0, 7)).sort();
+    return keys.length ? STEP_GOALS[keys[keys.length - 1]] : null;
+  }
+  const goalFor = (d) => STEP_GOALS[d.slice(0, 7)] ?? yardstick();
+  const hit = (r) => { const g = goalFor(r.d); return g != null && r.s >= g; };
 
-function formatDateDDMM(dateStr) {
-  const [y, m, d] = dateStr.split("-");
-  return d + "/" + m + "/" + y;
-}
+  const byDate = new Map(steps.map(r => [r.d, r]));
+  const done = steps.filter(r => r.d < TODAY);            // complete days only
+  const todayRow = byDate.get(TODAY) || null;
 
-function getWeekNumber(dateStr) {
-  const d = new Date(dateStr);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7);
-  const week1 = new Date(d.getFullYear(), 0, 4);
-  return Math.round(((d - week1) / 86400000 + (week1.getDay() + 6) % 7 - 3) / 7) + 1;
-}
+  // Streaks run over consecutive CALENDAR days: a missing day breaks one, like a miss.
+  function streaks() {
+    let best = 0, bestEnd = null, run = 0, prev = null;
+    done.forEach(r => {
+      const contiguous = prev && addDays(prev, 1) === r.d;
+      run = hit(r) ? (contiguous ? run + 1 : 1) : 0;
+      if (run > best) { best = run; bestEnd = r.d; }
+      prev = r.d;
+    });
+    // Current: counted back from yesterday. Today extends it only once today's goal is met.
+    let cur = 0, d = addDays(TODAY, -1);
+    while (byDate.has(d) && hit(byDate.get(d))) { cur++; d = addDays(d, -1); }
+    if (todayRow && hit(todayRow)) cur++;
+    return { cur, best, bestEnd };
+  }
 
-function initRunningTab() {
-  renderRunningSummary();
-  renderRunningCharts();
-  renderRunningTable();
-}
+  const avg = (rows) => rows.length ? rows.reduce((s, r) => s + r.s, 0) / rows.length : null;
 
-function renderRunningSummary() {
-  if (runs.length === 0) { document.getElementById("running-summary").innerHTML = ""; return; }
-  const totalRuns = runs.length;
-  const totalKm = runs.reduce((s, r) => s + r.distance, 0);
-  const longestRun = runs.reduce((max, r) => r.distance > max.distance ? r : max, runs[0]);
+  function ring(pct, size, stroke, cls) {
+    const r = (size - stroke) / 2, c = 2 * Math.PI * r;
+    const p = Math.max(0, Math.min(1, pct));
+    return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">
+      <circle class="ring-bg" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}"/>
+      ${p >= 0.02 ? `<circle class="ring-fg${cls ? " " + cls : ""}" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}"
+        stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}"/>` : ""}</svg>`;
+  }
 
-  // Last 4 weeks
-  const fourWeeksAgo = new Date(TODAY);
-  fourWeeksAgo.setDate(fourWeeksAgo.getDate() - 28);
-  const recent = runs.filter(r => new Date(r.date) >= fourWeeksAgo);
-  const recentPace = recent.length > 0
-    ? Math.round(recent.reduce((s, r) => s + r.avgPaceSec * r.distance, 0) / recent.reduce((s, r) => s + r.distance, 0))
-    : 0;
-  const recentWeeklyKm = recent.length > 0
-    ? (recent.reduce((s, r) => s + r.distance, 0) / 4).toFixed(1)
-    : "0.0";
-  const recentHRRuns = recent.filter(r => r.avgHR);
-  const recentAvgHR = recentHRRuns.length > 0
-    ? Math.round(recentHRRuns.reduce((s, r) => s + r.avgHR, 0) / recentHRRuns.length)
-    : null;
+  function renderHero() {
+    const el = document.getElementById("walk-hero");
+    if (!done.length) { el.innerHTML = ""; return; }
+    const last = done[done.length - 1];
+    const g = goalFor(last.d);
+    const pct = g ? last.s / g : 0;
+    const st = streaks();
 
-  const cards = [
-    { label: "Total Runs", value: totalRuns, change: `Since ${formatDateDDMM(runs[0].date)}` },
-    { label: "Total Distance", value: totalKm.toFixed(1) + " km", change: "" },
-    { label: "Avg Pace (4w)", value: recentPace ? formatPace(recentPace) + " /km" : "-", change: "" },
-    { label: "Longest Run", value: longestRun.distance.toFixed(1) + " km", change: formatDateDDMM(longestRun.date) },
-    { label: "Weekly Avg (4w)", value: recentWeeklyKm + " km", change: "" },
-    { label: "Avg HR (4w)", value: recentAvgHR ? recentAvgHR + " bpm" : "-", change: "" }
-  ];
+    // This week, Monday to Sunday, around TODAY.
+    const mon = mondayOf(TODAY);
+    let weekHits = 0, weekDone = 0;
+    const days = DOW.map((name, i) => {
+      const d = addDays(mon, i), r = byDate.get(d), dg = goalFor(d);
+      const isToday = d === TODAY, future = d > TODAY;
+      if (r && !isToday) { weekDone++; if (hit(r)) weekHits++; }
+      const p = r && dg ? r.s / dg : 0;
+      return `<div class="walk-day${future ? " future" : ""}${isToday ? " today" : ""}" title="${ddmmyyyy(d)}${r ? ": " + fmt(r.s) + " steps" : ""}">
+        ${ring(p, 44, 6, r && hit(r) ? "hit" : "")}
+        <div class="day-name">${name}</div>
+        <div class="day-val">${r ? (r.s >= 1000 ? (r.s / 1000).toFixed(1) + "k" : r.s) : (future ? "" : "-")}</div>
+      </div>`;
+    }).join("");
 
-  document.getElementById("running-summary").innerHTML = cards.map(c => `
-    <div class="stat-card">
+    let headline;
+    if (st.cur >= 2) headline = `${st.cur} days in a row at goal`;
+    else if (pct >= 1) headline = `Goal hit on ${DOW[dow(last.d)]} ${ddmm(last.d)}`;
+    else if (g) headline = `${fmt(g - last.s)} short on ${DOW[dow(last.d)]} ${ddmm(last.d)}`;
+    else headline = `${fmt(last.s)} steps on ${ddmm(last.d)}`;
+
+    const weekLine = weekDone
+      ? `This week: ${weekHits} of ${weekDone} day${weekDone === 1 ? "" : "s"} at goal`
+      : `New week - first day still to come`;
+    const todayLine = todayRow
+      ? ` &middot; today so far ${fmt(todayRow.s)}${g ? " of " + fmt(goalFor(TODAY)) : ""}`
+      : "";
+
+    el.innerHTML = `<div class="walk-hero">
+      <div class="walk-ring">
+        ${ring(pct, 176, 16, pct >= 1 ? "hit" : "")}
+        <div class="ring-text">
+          <div class="ring-steps">${fmt(last.s)}</div>
+          <div class="ring-sub">${g ? Math.round(pct * 100) + "% of " + fmt(g) : "steps"}</div>
+          <div class="ring-sub">${DOW[dow(last.d)]} ${ddmm(last.d)}</div>
+        </div>
+      </div>
+      <div class="walk-hero-side">
+        <h2>Daily goal${g ? ": " + fmt(goalFor(TODAY)) + " steps" : ""}</h2>
+        <div class="headline">${headline}</div>
+        <div class="subline">${weekLine}${todayLine}</div>
+        <div class="walk-week">${days}</div>
+      </div>
+    </div>`;
+
+    const ys = yardstick();
+    const unset = done.some(r => STEP_GOALS[r.d.slice(0, 7)] == null);
+    document.getElementById("walk-note").textContent =
+      `Steps come from Withings and update when a session pulls them - last full day ${ddmmyyyy(last.d)}.` +
+      (ys && unset ? ` Months without a goal of their own are measured against the current goal of ${fmt(ys)}.` : "");
+  }
+
+  function renderSummary() {
+    const el = document.getElementById("walk-summary");
+    if (!done.length) { el.innerHTML = ""; return; }
+    const st = streaks();
+    const last7 = done.filter(r => r.d >= addDays(TODAY, -7));
+    const prev7 = done.filter(r => r.d >= addDays(TODAY, -14) && r.d < addDays(TODAY, -7));
+    const a7 = avg(last7), p7 = avg(prev7);
+    const month = TODAY.slice(0, 7);
+    const mRows = done.filter(r => r.d.startsWith(month));
+    const mHits = mRows.filter(hit).length;
+    const bestDay = done.reduce((m, r) => r.s > m.s ? r : m, done[0]);
+    const km = done.reduce((s, r) => s + (r.km || 0), 0);
+    const delta = a7 != null && p7 != null ? a7 - p7 : null;
+
+    const cards = [
+      { cls: "walk-streak", label: "Current streak", value: st.cur + (st.cur === 1 ? " day" : " days"), change: st.cur ? "at or above goal" : "starts with the next goal day" },
+      { label: "Best streak", value: st.best + (st.best === 1 ? " day" : " days"), change: st.bestEnd ? "ended " + ddmmyyyy(st.bestEnd) : "" },
+      { label: "7-day average", value: a7 != null ? fmt(a7) : "-",
+        change: delta != null ? `<span class="change ${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : "-"}${fmt(Math.abs(delta))} vs the week before</span>` : "" },
+      { label: MON[+month.slice(5) - 1] + " so far", value: mRows.length ? mHits + " / " + mRows.length : "-", change: mRows.length ? "days at goal &middot; avg " + fmt(avg(mRows)) : "no full day yet" },
+      { label: "Best day", value: fmt(bestDay.s), change: ddmmyyyy(bestDay.d) },
+      { label: "Distance walked", value: fmt(km) + " km", change: "since " + ddmmyyyy(done[0].d) },
+    ];
+    el.innerHTML = cards.map(c => `
+    <div class="stat-card${c.cls ? " " + c.cls : ""}">
       <div class="label">${c.label}</div>
       <div class="value">${c.value}</div>
       <div class="change">${c.change}</div>
     </div>`).join("");
+  }
+
+  const GREEN = "#059669", GREEN_SOFT = "#a7f3d0", GREY = "#d6d3cd", INK = "#064e3b";
+  const barColour = (r) => { const g = goalFor(r.d); return g == null ? GREEN_SOFT : r.s >= g ? GREEN : r.s >= 0.7 * g ? GREEN_SOFT : GREY; };
+  const kTick = (v) => v >= 1000 ? (v / 1000) + "k" : v;
+
+  function card(container, id, title, meta) {
+    const c = document.createElement("div");
+    c.className = "chart-card";
+    c.innerHTML = `<h3>${title}</h3><div class="meta">${meta}</div><canvas id="${id}"></canvas>`;
+    container.appendChild(c);
+    return document.getElementById(id);
+  }
+
+  function renderCharts() {
+    const container = document.getElementById("walk-charts");
+    container.innerHTML = "";
+    if (!done.length) return;
+
+    // 1. Daily steps, last 60 complete days, with the 7-day average and the goal.
+    const recent = done.slice(-60);
+    const roll = recent.map(r => {
+      const w = done.filter(x => x.d > addDays(r.d, -7) && x.d <= r.d);
+      return w.length >= 4 ? Math.round(avg(w)) : null;
+    });
+    new Chart(card(container, "walkDailyChart", "Daily steps", "Last 60 full days - dark green = goal hit, light = within 30% of it. Line = 7-day average."), {
+      data: {
+        labels: recent.map(r => ddmm(r.d)),
+        datasets: [
+          { type: "line", label: "7-day average", data: roll, borderColor: INK, borderWidth: 2, pointRadius: 0, tension: 0.3, spanGaps: true, order: 1 },
+          { type: "line", label: "Goal", data: recent.map(r => goalFor(r.d)), borderColor: "#f59e0b", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, stepped: true, order: 2 },
+          { type: "bar", label: "Steps", data: recent.map(r => r.s), backgroundColor: recent.map(barColour), borderRadius: 3, order: 3 },
+        ],
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } },
+          tooltip: { callbacks: { title: (items) => ddmmyyyy(recent[items[0].dataIndex].d), label: (ctx) => ctx.dataset.label + ": " + fmt(ctx.parsed.y) } } },
+        scales: { x: { grid: { display: false }, ticks: { font: { size: 10 }, maxTicksLimit: 12 } },
+          y: { beginAtZero: true, ticks: { callback: kTick, font: { size: 10 } } } },
+      },
+    });
+
+    // 2. Weekly average (Mon-Sun weeks), whole history.
+    const weeks = new Map();
+    done.forEach(r => { const k = mondayOf(r.d); (weeks.get(k) || weeks.set(k, []).get(k)).push(r); });
+    const wk = [...weeks.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1);
+    new Chart(card(container, "walkWeeklyChart", "Weekly average", "Average steps per day, week by week (Mon-Sun). Dark green = the week averaged at or above goal. Hover a bar for days at goal."), {
+      type: "bar",
+      data: {
+        labels: wk.map(([k]) => ddmm(k)),
+        datasets: [{ label: "Avg steps/day", data: wk.map(([, rows]) => Math.round(avg(rows))),
+          backgroundColor: wk.map(([k, rows]) => { const g = goalFor(k); return g != null && avg(rows) >= g ? GREEN : GREEN_SOFT; }), borderRadius: 3 }],
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { title: (items) => "Week of " + ddmmyyyy(wk[items[0].dataIndex][0]),
+            label: (ctx) => fmt(ctx.parsed.y) + " steps/day",
+            afterLabel: (ctx) => { const rows = wk[ctx.dataIndex][1]; return rows.filter(hit).length + " of " + rows.length + " days at goal"; } } } },
+        scales: { x: { grid: { display: false }, ticks: { font: { size: 10 }, maxTicksLimit: 12 } },
+          y: { beginAtZero: true, ticks: { callback: kTick, font: { size: 10 } } } },
+      },
+    });
+
+    // 3. Month by month: average and share of days at goal.
+    const months = new Map();
+    done.forEach(r => { const k = r.d.slice(0, 7); (months.get(k) || months.set(k, []).get(k)).push(r); });
+    const mo = [...months.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1);
+    new Chart(card(container, "walkMonthlyChart", "Month by month", "Bars = average steps per day. Line = share of days at goal."), {
+      data: {
+        labels: mo.map(([k]) => MON[+k.slice(5) - 1] + " " + k.slice(2, 4)),
+        datasets: [
+          { type: "line", label: "Days at goal (%)", data: mo.map(([, rows]) => Math.round(100 * rows.filter(hit).length / rows.length)),
+            borderColor: "#f59e0b", backgroundColor: "#f59e0b", borderWidth: 2, pointRadius: 4, tension: 0.2, yAxisID: "y1", order: 1 },
+          { type: "bar", label: "Avg steps/day", data: mo.map(([, rows]) => Math.round(avg(rows))), backgroundColor: GREEN, borderRadius: 4, yAxisID: "y", order: 2 },
+        ],
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } },
+          tooltip: { callbacks: { label: (ctx) => ctx.dataset.yAxisID === "y1" ? ctx.parsed.y + "% of days at goal" : fmt(ctx.parsed.y) + " steps/day" } } },
+        scales: { x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          y: { beginAtZero: true, ticks: { callback: kTick, font: { size: 10 } } },
+          y1: { position: "right", min: 0, max: 100, grid: { display: false }, ticks: { callback: (v) => v + "%", font: { size: 10 } } } },
+      },
+    });
+
+    // 4. Which weekdays carry the walking - last 8 weeks.
+    const since = addDays(TODAY, -56);
+    const recent8 = done.filter(r => r.d >= since);
+    const byDow = DOW.map((_, i) => recent8.filter(r => dow(r.d) === i));
+    new Chart(card(container, "walkDowChart", "Your week in steps", "Average by weekday over the last 8 weeks - which days carry the walking, which need a plan."), {
+      type: "bar",
+      data: {
+        labels: DOW,
+        datasets: [{ label: "Avg steps", data: byDow.map(rows => rows.length ? Math.round(avg(rows)) : 0),
+          backgroundColor: byDow.map(rows => { const g = yardstick(); return g != null && rows.length && avg(rows) >= g ? GREEN : GREEN_SOFT; }), borderRadius: 4 }],
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: (ctx) => fmt(ctx.parsed.y) + " steps on an average " + DOW[ctx.dataIndex] } } },
+        scales: { x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          y: { beginAtZero: true, ticks: { callback: kTick, font: { size: 10 } } } },
+      },
+    });
+  }
+
+  // Calendar heatmap: one column per week, Monday at the top. Shade = share of that day's goal.
+  function renderHeat() {
+    const el = document.getElementById("walk-heat");
+    if (!done.length) { el.innerHTML = ""; return; }
+    const first = mondayOf(done[0].d), lastD = addDays(TODAY, -1);
+    const level = (r) => { const g = goalFor(r.d); if (g == null) return "l2"; const p = r.s / g;
+      return p >= 1.33 ? "l5" : p >= 1 ? "l4" : p >= 0.75 ? "l3" : p >= 0.5 ? "l2" : "l1"; };
+    let cells = `<div class="hm-month"></div>` + DOW.map((n, i) => `<div class="hm-dow">${i % 2 === 0 ? n : ""}</div>`).join("");
+    let prevMonth = "";
+    for (let w = first; w <= lastD; w = addDays(w, 7)) {
+      const m = addDays(w, 6).slice(0, 7);           // label a column by the month its Sunday is in
+      cells += `<div class="hm-month">${m !== prevMonth ? MON[+m.slice(5) - 1] : ""}</div>`;
+      prevMonth = m;
+      for (let i = 0; i < 7; i++) {
+        const d = addDays(w, i), r = byDate.get(d);
+        if (d > lastD || d < done[0].d) cells += `<div class="hm pad"></div>`;
+        else if (!r) cells += `<div class="hm none" title="${ddmmyyyy(d)}: no data"></div>`;
+        else cells += `<div class="hm ${level(r)}" title="${DOW[i]} ${ddmmyyyy(d)}: ${fmt(r.s)} steps${hit(r) ? " - goal hit" : ""}"></div>`;
+      }
+    }
+    el.innerHTML = `<div class="chart-card walk-heat-card">
+      <h3>Every day at a glance</h3>
+      <div class="meta">One square per day, one column per week. The darker the square, the closer to - or further past - the goal.</div>
+      <div class="walk-heat-scroll"><div class="walk-heat">${cells}</div></div>
+      <div class="walk-heat-key">Less
+        <i style="background:#d1fae5"></i><i style="background:#86efac"></i><i style="background:#34d399"></i>
+        <i style="background:#059669"></i><i style="background:#064e3b"></i> More
+        &nbsp;&middot;&nbsp; <i style="background:#059669"></i> goal hit
+        &nbsp;&middot;&nbsp; <i style="background:#064e3b"></i> a third over
+        &nbsp;&middot;&nbsp; <i style="border:1px dashed var(--border)"></i> no data
+      </div>
+    </div>`;
+    const sc = el.querySelector(".walk-heat-scroll");   // on a phone, open on the newest weeks
+    if (sc) sc.scrollLeft = sc.scrollWidth;
+  }
+
+  return { init() { renderHero(); renderSummary(); renderCharts(); renderHeat(); }, streaks, goalFor, yardstick };
 }
 
-function renderRunningCharts() {
-  const container = document.getElementById("running-charts");
-  const chartColors = { easy: "#16a34a", tempo: "#ea580c", long: "#2563eb", interval: "#7c3aed", race: "#dc2626" };
-
-  // Weekly volume data
-  const weeklyData = {};
-  runs.forEach(r => {
-    const wk = new Date(r.date).getFullYear() + "-W" + String(getWeekNumber(r.date)).padStart(2, "0");
-    weeklyData[wk] = (weeklyData[wk] || 0) + r.distance;
-  });
-  const weekLabels = Object.keys(weeklyData).sort();
-  const weekValues = weekLabels.map(w => +weeklyData[w].toFixed(2));
-
-  // Weekly volume bar chart
-  const volCard = document.createElement("div");
-  volCard.className = "chart-card";
-  volCard.innerHTML = `<h3>Weekly Volume</h3><div class="meta">Total km per week</div><canvas id="weeklyVolChart"></canvas>`;
-  container.appendChild(volCard);
-
-  new Chart(document.getElementById("weeklyVolChart"), {
-    type: "bar",
-    data: {
-      labels: weekLabels.map(w => w.split("-")[1]),
-      datasets: [{
-        label: "km",
-        data: weekValues,
-        backgroundColor: "rgba(37, 99, 235, 0.6)",
-        borderColor: "#2563eb",
-        borderWidth: 1,
-        borderRadius: 4
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { beginAtZero: true, title: { display: true, text: "km" }, ticks: { font: { size: 10 } } },
-        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
-      }
-    }
-  });
-
-  // Pace trend line chart
-  const paceCard = document.createElement("div");
-  paceCard.className = "chart-card";
-  paceCard.innerHTML = `<h3>Pace Trend</h3><div class="meta">Average pace per run (lower = faster)</div><canvas id="paceTrendChart"></canvas>`;
-  container.appendChild(paceCard);
-
-  new Chart(document.getElementById("paceTrendChart"), {
-    type: "line",
-    data: {
-      labels: runs.map(r => formatDateDDMM(r.date)),
-      datasets: [{
-        label: "Pace (sec/km)",
-        data: runs.map(r => r.avgPaceSec),
-        borderColor: "#2563eb",
-        backgroundColor: "rgba(37, 99, 235, 0.1)",
-        fill: true,
-        tension: 0.3,
-        pointBackgroundColor: runs.map(r => chartColors[r.type] || "#2563eb"),
-        pointRadius: 6,
-        pointHoverRadius: 8
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: function(ctx) {
-              const r = runs[ctx.dataIndex];
-              return formatPace(r.avgPaceSec) + " /km - " + r.type + " - " + r.distance + " km";
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          reverse: true,
-          title: { display: true, text: "Pace (sec/km)" },
-          ticks: { callback: v => formatPace(v), font: { size: 10 } }
-        },
-        x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 10 } } }
-      }
-    }
-  });
-
-  // Long run progression
-  const longCard = document.createElement("div");
-  longCard.className = "chart-card";
-  longCard.innerHTML = `<h3>Long Run Progression</h3><div class="meta">Best distance to date</div><canvas id="longRunChart"></canvas>`;
-  container.appendChild(longCard);
-
-  // Build cumulative max distance series
-  let maxDist = 0;
-  const longRunData = runs.map(r => {
-    if (r.distance > maxDist) maxDist = r.distance;
-    return maxDist;
-  });
-
-  new Chart(document.getElementById("longRunChart"), {
-    type: "line",
-    data: {
-      labels: runs.map(r => formatDateDDMM(r.date)),
-      datasets: [{
-        label: "Longest Run (km)",
-        data: longRunData,
-        borderColor: "#0d9488",
-        backgroundColor: "rgba(13, 148, 136, 0.1)",
-        fill: true,
-        tension: 0.3,
-        pointRadius: 4
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: { display: false },
-        annotation: undefined
-      },
-      scales: {
-        y: {
-          min: 0,
-          suggestedMax: Math.ceil(maxDist) + 2,
-          title: { display: true, text: "km" },
-          ticks: { font: { size: 10 } }
-        },
-        x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 10 } } }
-      }
-    }
-  });
-
-  // Heart rate vs pace scatter
-  const hrCard = document.createElement("div");
-  hrCard.className = "chart-card";
-  hrCard.innerHTML = `<h3>Heart Rate vs Pace</h3><div class="meta">All runs with HR - coloured by type</div><canvas id="hrPaceChart"></canvas>`;
-  container.appendChild(hrCard);
-
-  const withHR = runs.filter(r => r.avgHR);
-  new Chart(document.getElementById("hrPaceChart"), {
-    type: "scatter",
-    data: {
-      datasets: [{
-        label: "Runs",
-        data: withHR.map(r => ({ x: r.avgPaceSec, y: r.avgHR })),
-        backgroundColor: withHR.map(r => chartColors[r.type] || "#2563eb"),
-        pointRadius: 8,
-        pointHoverRadius: 10
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: function(ctx) {
-              const r = withHR[ctx.dataIndex];
-              return formatPace(r.avgPaceSec) + " /km - " + r.avgHR + " bpm - " + r.distance + " km " + r.type + " (" + formatDateDDMM(r.date) + ")";
-            }
-          }
-        }
-      },
-      scales: {
-        x: {
-          reverse: true,
-          title: { display: true, text: "Pace (faster ->)" },
-          ticks: { callback: v => formatPace(v), font: { size: 10 } }
-        },
-        y: {
-          title: { display: true, text: "Avg HR (bpm)" },
-          ticks: { font: { size: 10 } }
-        }
-      }
-    }
-  });
-
-}
-
-function renderRunningTable() {
-  const sorted = [...runs].reverse();
-  const rows = sorted.map(r => `
-    <tr>
-      <td>${formatDateDDMM(r.date)}</td>
-      <td><span class="run-type-badge run-type-${r.type}">${r.type}</span></td>
-      <td>${r.distance.toFixed(2)} km</td>
-      <td>${formatDuration(r.durationSec)}</td>
-      <td>${formatPace(r.avgPaceSec)} /km</td>
-      <td>${r.avgHR || "-"}</td>
-      <td>${r.elevation !== null ? r.elevation + " m" : "-"}</td>
-      <td>${r.calories || "-"} kcal</td>
-      <td style="font-size:0.85em; color:var(--muted);">${r.notes || ""}</td>
-    </tr>`).join("");
-
-  document.getElementById("running-table").innerHTML = `
-    <h2>All Runs</h2>
-    <table>
-      <thead><tr><th>Date</th><th>Type</th><th>Distance</th><th>Duration</th><th>Pace</th><th>Avg HR</th><th>Elev.</th><th>Calories</th><th>Notes</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>`;
-}
+function initWalkingTab() { buildWalk().init(); }
 
 // ========== INBODY INITIALIZATION ==========
 function initInBodyCharts() {
