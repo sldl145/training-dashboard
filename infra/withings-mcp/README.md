@@ -38,8 +38,9 @@ reports HTTP 401 — a credential fault, not a network one.
 
 Withings refresh tokens expire after 12 months. When `/status` reports
 `refresh_token_days_left_est` under 30, the preflight surfaces it and the fix is one browser
-visit: open `https://withings-mcp.paul-rucki.workers.dev/auth` while logged into Withings and
-approve. Tokens rotate on every refresh and the Worker persists the new pair itself; nothing
+visit: open `https://withings-mcp.paul-rucki.workers.dev/auth` while logged into Withings,
+paste the shared secret (`MCP_TOKEN`, the same string as `WITHINGS_TOKEN`) into the form, and
+approve on the Withings page. Tokens rotate on every refresh and the Worker persists the new pair itself; nothing
 else needs touching, and weigh-ins taken while it was lapsed arrive with the next pull.
 
 Only Withings user `17888711` may bind tokens (`ALLOWED_USERID` in `worker.js`) — approving
@@ -49,8 +50,9 @@ from any other account is refused with a 403.
 
 | Route | Auth | Purpose |
 |---|---|---|
-| `GET /auth` | none | Starts OAuth. Open in a browser, once a year. |
-| `GET /callback` | none | Withings redirects here; exchanges the code, stores the tokens. |
+| `GET /auth` | none | Shows a one-field form asking for the shared secret. Writes nothing. |
+| `POST /auth` | secret in the form body | Starts OAuth: stores the state nonce, redirects to Withings. |
+| `GET /callback` | state nonce | Withings redirects here; exchanges the code, stores the tokens. |
 | `GET /status` | yes | Token health: authorised, access-token minutes left, refresh-token days left. |
 | `GET /api/measures` | yes | Weigh-ins, newest first, one row per weigh-in. **The route this dashboard uses.** |
 | `GET /api/activity` | yes | Daily steps, distance, active minutes, calories, HR zones. Not yet consumed. |
@@ -58,12 +60,24 @@ from any other account is refused with a 403.
 | `GET /api/all` | yes | The three above in one call. |
 | `POST /mcp` | yes | MCP Streamable-HTTP endpoint (5 tools). |
 
-Authentication is `Authorization: Bearer <MCP_TOKEN>`. The Worker also accepts the token as
-the final path segment (`/api/all/<token>`) for clients that cannot set headers — **prefer the
-header**, since a token in a URL lands in logs and history.
+Authentication is `Authorization: Bearer <MCP_TOKEN>`, **header only**. Until 01/2027 the
+Worker also accepted the token as the final path segment (`/api/all/<token>`); that was removed
+because Cloudflare's request logs keep URLs, so a token sent that way was written to the logs.
+For the same reason `/auth` takes the secret in a form body, not in the address. `/auth` is
+protected at all because an open one let anyone spend KV writes and overwrite the state nonce
+of a sign-in in progress.
+
+A client that cannot set headers (a claude.ai custom connector pointed at `/mcp`, say) can no
+longer authenticate. That is deliberate; give such a client its own mechanism if one is ever
+needed.
+
+**Concurrent refresh.** Withings rotates the refresh token on every refresh. If two requests
+refresh at the same moment, the loser re-reads KV and uses the pair the winner stored. KV has
+no locks, so this narrows the window, it does not close it; the fallback is `/auth`.
 
 Range: `?days=N` (default 30) or `?start=YYYY-MM-DD&end=YYYY-MM-DD`. Dates are
-Copenhagen-local (`TZ` in `worker.js`).
+Copenhagen-local (`TZ` in `worker.js`) - genuinely so since 01/2027; before that the Worker
+read them as UTC days, 1-2 hours late.
 
 ## Behaviour worth knowing before reading a payload
 
@@ -82,12 +96,3 @@ Copenhagen-local (`TZ` in `worker.js`).
 - **Rate limit.** Withings returns `601 Same arguments in less than 10 seconds` on an
   identical repeated request. Do not retry the same call inside 10 s. Slice backfills longer
   than about a year by year.
-
-## Known drift from the live comments
-
-The `SEGMENT` comment in `worker.js` still says the left/right mapping is "to be confirmed
-against the Withings app". It was confirmed on 05/09/2026 (position 10 = left leg,
-11 = right leg, 2 = left arm, 3 = right arm, 12 = trunk) and `docs/WITHINGS_SPEC.md` records
-it. The comment is stale, not the code. It is left as-is here so this file matches what is
-actually deployed; correcting it means editing in the Cloudflare dashboard, deploying, and
-re-mirroring the file — not editing this copy alone.

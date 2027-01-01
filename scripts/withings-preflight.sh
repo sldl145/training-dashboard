@@ -72,7 +72,8 @@ RENEW=""
 if [ -n "$DAYS" ] && [ "$DAYS" -lt 30 ] 2>/dev/null; then
   RENEW="
 RE-AUTH DUE: the Withings refresh token expires in about ${DAYS} days. Tell Pawel to open
-https://${HOST}/auth in a browser (logged into Withings) once; nothing else changes."
+https://${HOST}/auth in a browser (logged into Withings) once, paste the shared secret
+(the WITHINGS_TOKEN value) into the form and approve; nothing else changes."
   SYSMSG="Withings preflight: refresh token expires in ~${DAYS} days - open https://${HOST}/auth once to renew."
 fi
 MSG="WITHINGS PREFLIGHT: OK - ${HOST} reachable, token accepted, Withings authorised
@@ -86,7 +87,8 @@ SYSMSG="Withings preflight: Worker reachable but not authorised with Withings - 
 MSG="WITHINGS PREFLIGHT: WORKER NOT AUTHORISED WITH WITHINGS - network and token are FINE.
 ${HOST} answered HTTP 200 but reports authorised=false: the Withings refresh token is
 missing or expired (12-month limit). Fix (Pawel, in a browser logged into Withings):
-open https://${HOST}/auth and approve. Then retry; no new session needed."
+open https://${HOST}/auth, paste the shared secret (the WITHINGS_TOKEN value) into the form
+and approve. Then retry; no new session needed."
 
 elif [ "$RC" -eq 0 ] && [ "$HTTP" = "401" ]; then
 STATE=AUTH

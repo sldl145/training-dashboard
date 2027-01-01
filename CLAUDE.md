@@ -250,7 +250,8 @@ comparison rather than single readings; the noise is already priced in there.
 write a note interpreting a step that coincides with one.
 
 Yearly: when preflight says the refresh token is < 30 days from expiry, tell Pawel to open
-`https://withings-mcp.paul-rucki.workers.dev/auth` in a browser once.
+`https://withings-mcp.paul-rucki.workers.dev/auth` in a browser once, paste the shared
+secret (the `WITHINGS_TOKEN` value) into the form, and approve on the Withings page.
 
 ## Tape measurements (Withings tab, weekly)
 
