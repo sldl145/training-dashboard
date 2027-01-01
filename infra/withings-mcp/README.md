@@ -34,9 +34,12 @@ back to Edit code and hit Deploy for the new value to be picked up. (Learned the
 `MCP_TOKEN` and `WITHINGS_TOKEN` are the same string in two places. If they drift, the probe
 reports HTTP 401 — a credential fault, not a network one.
 
-## The yearly chore
+## The (rarely) yearly chore
 
-Withings refresh tokens expire after 12 months. When `/status` reports
+Withings refresh tokens expire after 12 months, but every refresh issues a new one with a
+fresh year, and the Worker's counter restarts with it. In regular use this chore therefore
+never comes due; it does after about a year without a single pull, or if the stored tokens
+are lost. When `/status` reports
 `refresh_token_days_left_est` under 30, the preflight surfaces it and the fix is one browser
 visit: open `https://withings-mcp.paul-rucki.workers.dev/auth` while logged into Withings,
 paste the shared secret (`MCP_TOKEN`, the same string as `WITHINGS_TOKEN`) into the form, and

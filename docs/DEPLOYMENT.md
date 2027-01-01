@@ -13,7 +13,8 @@
 > **Privacy note:** the repo is public, so training and body-composition data is
 > readable by anyone with the URL. No credentials or secrets are in the repo (static
 > HTML, no live API calls; chart libraries are vendored). The only exposure is the
-> personal metrics themselves. Make the repo private if that changes - and remember
+> personal metrics themselves. Both pages ask search engines not to index them
+> (`noindex` meta tag, since 01/01/2027) - a request, not access control. Make the repo private if that changes - and remember
 > free GitHub Pages requires a public repo.
 
 ## Publishing (the whole process)
@@ -24,7 +25,8 @@ Claude Code sessions push `main` directly with the git CLI - that IS the deploy:
 2. `node scripts/validate.js` - must exit 0.
 3. `node scripts/smoke.js` - must pass (real-browser render check).
 4. Commit (`Deploy YYYY-MM-DD HH:MM` + summary body) and `git push origin main`.
-5. ~60s later, spot-check the live URL (Pawel usually does this from his phone).
+5. ~60s later the session compares the live file with `main` (CLAUDE.md -> Verification);
+   Pawel spot-checks the look from his phone.
 
 Rules that survived from the old system:
 - **Never force-push.** Regular `git push` only.

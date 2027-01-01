@@ -157,8 +157,8 @@ When a decision is his, state explicitly what he is deciding and what each optio
 **Tell him what he can usefully check.** He is the human in the loop, and a checkpoint only
 works if the person at it can see what is passing through. Be concrete: what to look at, what
 would count as wrong, and what you could not verify yourself. The live render is the standing
-example — `sldl145.github.io` is not reachable from a cloud session, so confirming a change
-actually appeared is his job and nobody else's.
+example — a session can confirm that the published file is the one it pushed (see
+Verification), but how the page looks and feels on his phone is something only he can judge.
 
 Being a teacher here is not decoration. It is what makes the recalculation rule above
 function: he cannot approve what he cannot follow.
@@ -249,7 +249,10 @@ comparison rather than single readings; the noise is already priced in there.
 `algo` changes between rows are scale-side model updates; the charts mark them. Do not
 write a note interpreting a step that coincides with one.
 
-Yearly: when preflight says the refresh token is < 30 days from expiry, tell Pawel to open
+Rarely: Withings issues a fresh one-year refresh token at every refresh, so in regular use
+the countdown never runs down. It only comes due after about a year with no pull at all, or
+if the tokens are lost. When preflight says the refresh token is < 30 days from expiry or the
+Worker is not authorised, tell Pawel to open
 `https://withings-mcp.paul-rucki.workers.dev/auth` in a browser once, paste the shared
 secret (the `WITHINGS_TOKEN` value) into the form, and approve on the Withings page.
 
@@ -268,6 +271,10 @@ Pawel says or pastes the numbers → dedup on `date` → append to `tape[]` → 
 push with the session's other data. Data track. No Notion write.
 
 Cadence: weekly, on Thursday (Pawel, 14/10/2026: "it is a Thursday job").
+
+**Paused since 01/01/2027** (Pawel: the tape is lost; last reading 17/12/2026). Do not ask
+for a measurement or remind him until he says there is a new tape. The series, charts and
+rules stay as they are; the 28-day tape block will simply run out of readings.
 
 Protocol (reproduced in the page's empty state, and worth restating if he asks): same
 morning slot as the weigh-in, fasted, before drinking; standing relaxed at the end of a
@@ -452,11 +459,18 @@ with the heavier single still in `sets` — only when the session note explicitl
 - `GOALS`, `EXERCISE_ORDER`, and other hand-edited data: eyeball the rendered page.
 - After pushing, the live page updates within ~a minute:
   https://sldl145.github.io/training-dashboard/ — spot-check the tab you touched.
-  **This step needs Pawel's browser.** `sldl145.github.io` is not on the environment's
-  egress allowlist, so a cloud session cannot fetch it (curl exit 56). Say the push is
-  verified and the live render is not — do not claim to have checked it, and do not read
-  the failure as the site being down. Adding `sldl145.github.io` alongside
-  `api.hevyapp.com` in the environment's allowed domains would make this step runnable.
+  Since 01/01/2027 `sldl145.github.io` is on the `training-dashboard` environment's egress
+  allowlist, so the session does this itself: wait ~60s, then
+  `curl -sS https://sldl145.github.io/training-dashboard/ | sha256sum` and compare with
+  `git show origin/main:index.html | sha256sum`. Equal = the pushed file is what is being
+  served; say so. Different after a few minutes = report it, with both hashes. If the fetch
+  itself is refused (curl exit 56), the session is in an environment without the allowlist
+  entry: say the push is verified and the live page is not, and do not read the refusal as
+  the site being down. This proves the file, not the look - smoke.js covers rendering, and
+  Pawel's own eyes on his phone remain the final check.
+- **Both pages carry `<meta name="robots" content="noindex, nofollow, noarchive">`** (Pawel's
+  call, 01/01/2027): the repo and page are public, and this asks search engines not to list
+  them. Do not remove it. It is a request, not a lock - anyone with the link still sees the page.
 
 ## History / provenance
 

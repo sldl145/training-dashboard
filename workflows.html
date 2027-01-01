@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Training Dashboard - How to Update</title>
 <style>
   :root {
@@ -301,11 +302,11 @@
 </div>
 
 <div class="note-card">
-  <b>Your job as the human in the loop:</b> you are the approval step, and that only works if you can follow what is being proposed - so sessions are expected to explain in plain language, before doing the work, and to say plainly what you should check. You do not need to know git to do this well. The useful questions are always the same ones: <i>what is this actually changing, what happens if it is wrong,</i> and <i>why this way?</i> One thing only you can do: <b>open the live page and look.</b> A cloud session cannot reach sldl145.github.io, so "pushed" and "actually renders correctly" are two different claims, and only you can confirm the second.
+  <b>Your job as the human in the loop:</b> you are the approval step, and that only works if you can follow what is being proposed - so sessions are expected to explain in plain language, before doing the work, and to say plainly what you should check. You do not need to know git to do this well. The useful questions are always the same ones: <i>what is this actually changing, what happens if it is wrong,</i> and <i>why this way?</i> One thing only you can do: <b>open the live page and look.</b> Since 01/01/2027 a session can confirm that the file being served is the one it pushed, and an automatic check renders every tab - but whether it looks right on your phone is still yours to judge.
 </div>
 
 <div class="note-card">
-  <b>Once a year, one tap:</b> the connection to Withings is held by a small service of yours that has to be re-approved about once every twelve months. A session will tell you when it is close, and the fix is to open <b>withings-mcp.paul-rucki.workers.dev/auth</b> in a browser while logged into Withings, paste the service's shared secret into the one-field form, and approve. Nothing else changes, and weigh-ins taken in the meantime are not lost - they arrive with the next pull.
+  <b>Rarely, one tap:</b> the connection to Withings is held by a small service of yours that has to be re-approved only if it goes about a year without being used, or loses its connection. A session will tell you when that is close, and the fix is to open <b>withings-mcp.paul-rucki.workers.dev/auth</b> in a browser while logged into Withings, paste the service's shared secret into the one-field form, and approve. Nothing else changes, and weigh-ins taken in the meantime are not lost - they arrive with the next pull.
 </div>
 
 <div class="note-card">
