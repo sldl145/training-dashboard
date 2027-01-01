@@ -370,6 +370,15 @@
   .walk-day.future { opacity: 0.4; }
   .walk-day.today .day-name { color: var(--accent); }
   .walk-day .day-val { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .walk-last { color: var(--muted); font-size: 0.78em; margin-top: 14px; }
+  /* Seven stat cards in one row on a wide screen (Pawel, 01/01/2027); phones keep two columns. */
+  @media (min-width: 901px) {
+    #walk-summary { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+    #walk-summary .inbody-kpi-card { padding: 16px 14px; }
+    #walk-summary .inbody-kpi-label { font-size: 11px; }
+    #walk-summary .inbody-kpi-value { font-size: 23px; white-space: nowrap; }
+  }
+  #walk-summary .inbody-kpi-card:nth-child(7)::before { background: var(--text); }
   .walk-note { color: var(--muted); font-size: 0.74em; margin: 0 0 18px; }
   .walk-heat-card { margin-top: 16px; }
   .walk-heat-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
@@ -3326,12 +3335,16 @@ function buildWalk() {
     const pct = g ? last.s / g : 0;
     const st = streaks();
 
-    // This week, Monday to Sunday, around TODAY.
+    // This week, Monday to Sunday, around TODAY. The week goal is the sum of the seven
+    // daily goals, so a short day can be made up on the days that are left (Pawel, 01/01/2027).
     const mon = mondayOf(TODAY);
-    let weekHits = 0, weekDone = 0;
+    let weekHits = 0, weekDone = 0, weekGoal = 0, weekSteps = 0, daysLeft = 0;
     const days = DOW.map((name, i) => {
       const d = addDays(mon, i), r = byDate.get(d), dg = goalFor(d);
       const isToday = d === TODAY, future = d > TODAY;
+      weekGoal += dg || 0;
+      if (r) weekSteps += r.s;
+      if (d >= TODAY) daysLeft++;
       if (r && !isToday) { weekDone++; if (hit(r)) weekHits++; }
       const p = r && dg ? r.s / dg : 0;
       return `<div class="walk-day${future ? " future" : ""}${isToday ? " today" : ""}" title="${ddmmyyyy(d)}${r ? ": " + fmt(r.s) + " steps" : ""}">
@@ -3341,34 +3354,38 @@ function buildWalk() {
       </div>`;
     }).join("");
 
+    const toGo = weekGoal - weekSteps;
+    const wPct = weekGoal ? weekSteps / weekGoal : 0;
+    const perDay = daysLeft ? Math.ceil(toGo / daysLeft / 100) * 100 : 0;   // rounded up to the next 100
+    const pill = `<span class="walk-pill">week goal hit</span>`;
     let headline;
-    const pill = `<span class="walk-pill">goal hit</span>`;
-    if (st.cur >= 2) headline = `${st.cur} days in a row at goal${pill}`;
-    else if (pct >= 1) headline = `${DOW[dow(last.d)]} ${ddmm(last.d)}: ${fmt(last.s - g)} over${pill}`;
-    else if (g) headline = `${fmt(g - last.s)} short on ${DOW[dow(last.d)]} ${ddmm(last.d)}`;
-    else headline = `${fmt(last.s)} steps on ${ddmm(last.d)}`;
+    if (!weekGoal) headline = `${fmt(weekSteps)} steps this week`;
+    else if (toGo <= 0) headline = `${fmt(-toGo)} over for the week${pill}`;
+    else headline = `${fmt(perDay)} a day for the ${daysLeft} day${daysLeft === 1 ? "" : "s"} left`;
 
-    const weekLine = weekDone
-      ? `This week: ${weekHits} of ${weekDone} day${weekDone === 1 ? "" : "s"} at goal`
-      : `New week - first day still to come`;
-    const todayLine = todayRow
-      ? ` &middot; today so far ${fmt(todayRow.s)}${g ? " of " + fmt(goalFor(TODAY)) : ""}`
+    const dayGoal = goalFor(TODAY);
+    const weekLine = weekGoal
+      ? `${fmt(Math.max(toGo, 0))} to go this week &middot; ${weekDone ? `${weekHits} of ${weekDone} day${weekDone === 1 ? "" : "s"} at the daily goal` : "first day still to come"}`
       : "";
+    const todayLine = todayRow ? ` &middot; today so far ${fmt(todayRow.s)}` : "";
+    const lastLine = `Last full day, ${DOW[dow(last.d)]} ${ddmm(last.d)}: ${fmt(last.s)}${g ? (pct >= 1 ? ` - ${fmt(last.s - g)} over` : ` - ${fmt(g - last.s)} short`) : ""}` +
+      (st.cur >= 2 ? ` &middot; ${st.cur} days in a row at goal` : "");
 
     el.innerHTML = `<div class="walk-hero">
       <div class="walk-ring">
-        ${ring(pct, 176, 16, pct >= 1 ? "hit" : "")}
+        ${ring(wPct, 176, 16, wPct >= 1 ? "hit" : "")}
         <div class="ring-text">
-          <div class="ring-steps">${fmt(last.s)}</div>
-          <div class="ring-sub">${g ? Math.round(pct * 100) + "% of " + fmt(g) : "steps"}</div>
-          <div class="ring-sub">${DOW[dow(last.d)]} ${ddmm(last.d)}</div>
+          <div class="ring-steps">${fmt(weekSteps)}</div>
+          <div class="ring-sub">${weekGoal ? Math.round(wPct * 100) + "% of " + fmt(weekGoal) : "steps"}</div>
+          <div class="ring-sub">this week</div>
         </div>
       </div>
       <div class="walk-hero-side">
-        <h2>Daily goal${g ? ": " + fmt(goalFor(TODAY)) + " steps" : ""}</h2>
+        <h2>Week goal${weekGoal ? ": " + fmt(weekGoal) + " steps" : ""}${dayGoal ? " (7 x " + fmt(dayGoal) + ")" : ""}</h2>
         <div class="headline">${headline}</div>
         <div class="subline">${weekLine}${todayLine}</div>
         <div class="walk-week">${days}</div>
+        <div class="walk-last">${lastLine}</div>
       </div>
     </div>`;
 

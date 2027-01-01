@@ -1,6 +1,6 @@
 # Training Dashboard — Update Contract
 
-Single-file dashboard (`index.html`) for Pawel's training, body composition, and running data.
+Single-file dashboard (`index.html`) for Pawel's training, body composition, and walking data.
 Live at: https://sldl145.github.io/training-dashboard/ (GitHub Pages, serves `main`).
 
 This repo is updated **directly by Claude Code sessions** — there is no local working copy
@@ -12,7 +12,7 @@ anywhere else. Pushing `main` is publishing.
 |---------|-----------|
 | "update dashboard" after a gym session | This file (workflow below) + `docs/DEBRIEF.md` for the debrief |
 | Detailed data rules, Hevy name mapping, goals/graveyard mechanics | `docs/GYM_DASHBOARD_INSTRUCTIONS.md` |
-| New run data / Running tab changes | `docs/RUNNING_TAB_SPEC.md` |
+| Daily steps / Walking tab changes / monthly step goal | `docs/WALKING_TAB_SPEC.md` |
 | New Withings weigh-ins / Withings tab changes | `docs/WITHINGS_SPEC.md` |
 | New tape measurements (waist/hip) | `docs/TAPE_SPEC.md` |
 | How the 14-day block comparison works | `docs/BLOCK_COMPARISON.md` |
@@ -48,7 +48,8 @@ one conversation does the whole pipeline — debrief, Notion journal, dashboard,
    verbal/PT number that contradicts Hevy sets gets the Hevy value plus a correction
    annotation (format below).
 4. **Pull Withings weigh-ins** (see Withings weigh-ins below). Everything since the last
-   `weighins[]` row, not just today's reading. Independent of Hevy: a Hevy problem never
+   `weighins[]` row, not just today's reading. Then the daily steps for the Walking tab
+   (see Daily steps below). Independent of Hevy: a Hevy problem never
    skips this, and a Withings problem never skips Hevy.
 5. **Apply targeted edits to `index.html`.** Never regenerate the file or a whole data
    block wholesale — use surgical edits only. Bump the `TODAY` constant (the ONLY date
@@ -90,7 +91,7 @@ also how it *behaves*.
 Adding rows and values. The page's behaviour is untouched; only its contents move.
 
 - session rows in `exercises` / `graveyard` `data` arrays, and their `sets`
-- `runs[]` entries, `scans[]` entries, `weighins[]` entries, `tape[]` entries
+- `steps[]` rows (and the month's `STEP_GOALS` entry), `scans[]` entries, `weighins[]` entries, `tape[]` entries
 - `PT_BANK.sessions` dates and `PT_BANK.topUps` entries (PT session bank, below)
 - the `TODAY` constant
 - note text, correction annotations, `**NOT trend-valid**` markers
@@ -165,8 +166,7 @@ function: he cannot approve what he cannot follow.
 
 ## House rules
 
-- **Notion Dedup Rule.** Before ANY Notion write (session page, Running Log entry,
-  Scan Log row), check for an existing entry keyed on the date. Identical → skip.
+- **Notion Dedup Rule.** Before ANY Notion write (session page, Scan Log row), check for an existing entry keyed on the date. Identical → skip.
   Different values → flag to Pawel, do not overwrite. Never silently duplicate or clobber.
 - **2-week inactivity rule.** If an exercise has no data for 2 consecutive weeks, never
   remove it on your own — ask Pawel first. Exception: an explicit PT/Pawel decision
@@ -196,22 +196,28 @@ tell Pawel when it fires.
 Data track. The run-out projection (3/week, `PT_BANK_RATE`) is a derived figure: changing
 it is recalculation.
 
-## Running data (Running tab)
+## Daily steps (Walking tab)
 
-Runs arrive two ways, dedup on date across both:
-- **Apple Fitness screenshots** pasted into the session → extract date, distance, duration,
-  avg/max HR, calories, type → append to the `runs` array AND write the Notion Running Log
-  entry (dedup first).
-- **Notion Running Log entries** already written by Chat → pull any not yet in `runs`.
-The validator enforces `avgPaceSec = durationSec / distance` (±2s). `elevation: null`
-doubles as the indoor marker — set it for outdoor runs when known.
+Spec: `docs/WALKING_TAB_SPEC.md`. The Walking tab replaced the Running tab on 01/01/2027
+(Pawel's call - he is not running; he wants to see how much he walks and be motivated to
+hit a daily step goal). `runs[]` and the run workflow are gone; the old runs stay in the
+Notion Running Log and in git history. Do not ask for run screenshots.
 
-**There is no race.** The 20/09/2026 half marathon was cancelled on 01/09/2026 (Pawel's
-call) and the tab's race machinery - countdown, readiness score, plan curve, race pace
-band, computed running goals - was removed with it. The tab is a log: KPI cards, charts,
-table, all computed from `runs[]`. Adding a run stays on the data track. Reinstating a
-race is a development-track change and `docs/RUNNING_TAB_SPEC.md` records what was removed
-and how to recover it from git history rather than rewriting it.
+Source: the same Worker as the weigh-ins, `/api/activity`. Every "update dashboard"
+session and every weigh-in pull, right after the weigh-ins: fetch from **7 days before the
+last `steps[]` row** to today and **upsert on `d`** (replace a day already on file, append a
+new one, keep sorted). The week of overlap is deliberate - Withings' total for a day keeps
+changing until the device syncs. Row shape `{d, s, km, act}`; mapping in the spec. Data
+track, no Notion write, never hand-typed.
+
+A row dated `TODAY` is a part-day reading; the page shows it as "so far" and leaves it out
+of averages, streaks and charts. Low or zero days are written as Withings returns them -
+never flag, annotate or delete one.
+
+`STEP_GOALS` holds the daily goal per month (January 2027: 15,000 - Pawel). At rollover,
+ask Pawel for the new month's goal and add the key; a month without one is measured against
+the latest goal on file. Data track. Changing how a streak, average or shading is computed
+is recalculation.
 
 ## InBody scans (InBody tab)
 
@@ -303,7 +309,8 @@ is *derived*: that is **recalculation, not data** - development track, ask first
 ## Notion page IDs
 
 - Gym Hub (index of everything): `349b42b1-9c89-81f6-9a18-c723b2273f98`
-- Running Log (cumulative page): `32bb42b1-9c89-8139-b344-c60aea4ce195`
+- Running Log (cumulative page, historical - no new entries since the Running tab was
+  removed 01/01/2027): `32bb42b1-9c89-8139-b344-c60aea4ce195`
 - InBody Scan Log: page `b3212cc0-f266-4059-bf8d-098ac2369ebc`,
   data source `ea0a85b3-a860-45b9-af4e-212d76773a19`
 - Session pages are children of the current month's Training Log, titled
@@ -430,8 +437,8 @@ with the heavier single still in `sets` — only when the session note explicitl
   which is the form the mistake actually takes.
 - Rows explaining why a lift has **no** target are commentary, not goals. Record the reason
   on the month page and leave the lift off the cards entirely.
-- Do not restate another tab. Running targets are computed live by `renderRunningGoals`
-  on the Running tab; body composition lives on its own tab; injury state is the Injury
+- Do not restate another tab. The daily step goal lives on the Walking tab
+  (`STEP_GOALS`); body composition lives on its own tab; injury state is the Injury
   Log section further down the Training tab.
 - When no goals are agreed for the current month, `renderGoals` renders the empty state
   (`Currently no goals are set up.`) — do not backfill it with context to look full.
@@ -442,7 +449,7 @@ with the heavier single still in `sets` — only when the session note explicitl
   logged set in the goal month has weight >= target and reps >= target, with that set and
   date shown; otherwise Pending. On rollover: replace `month` and the groups' `goals`; the
   section label follows `month`. Superseded months are **not** archived in `index.html` —
-  git history and the Notion session pages are the record. (Run/scan data conventions:
+  git history and the Notion session pages are the record. (Step/scan data conventions:
   see their sections above.)
 
 ## Verification

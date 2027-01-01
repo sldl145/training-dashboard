@@ -1,6 +1,6 @@
 # Training Dashboard
 
-Pawel's training, body composition, and running dashboard — one self-contained page
+Pawel's training, body composition, and walking dashboard — one self-contained page
 (`index.html`), live at **https://sldl145.github.io/training-dashboard/** (GitHub Pages,
 serves `main`; a push is a publish).
 
@@ -16,15 +16,15 @@ detailed manuals live in [`docs/`](docs/).
 ```mermaid
 flowchart TD
     GYM["🏋️ Gym session at SATS<br/>(PT logs sets in Hevy)"] --> SESSION
-    RUN["🏃 Run<br/>(Apple Watch)"] -->|screenshot pasted| SESSION
     SCAN["📊 InBody scan<br/>(photo pasted, monthly at SATS)"] --> SESSION
     WEIGH["⚖️ Withings Body Scan<br/>(daily weigh-in at home)"] -->|pulled from the Worker| SESSION
+    WALK["🚶 Daily steps<br/>(counted by Withings)"] -->|pulled from the Worker| SESSION
     TAPE["📏 Tape measurement<br/>(waist/hip, weekly on Thursday, at home)"] -->|said in session, hand-entered| SESSION
 
     subgraph SESSION["One Claude Code session — 'update dashboard'"]
-        D1["Debrief conversation<br/>(docs/DEBRIEF.md)"] --> D2["Write Notion journal<br/>Session/Scan page or Run entry<br/>(dedup on date)"]
+        D1["Debrief conversation<br/>(docs/DEBRIEF.md)"] --> D2["Write Notion journal<br/>Session or Scan page<br/>(dedup on date)"]
         D2 --> D3["Fetch ground truth<br/>Hevy API or pasted export<br/>(Hevy always wins)"]
-        D3 --> D3W["Pull Withings weigh-ins<br/>everything since the last one on file<br/>(withings-mcp Worker)"]
+        D3 --> D3W["Pull Withings weigh-ins<br/>everything since the last one on file<br/>(withings-mcp Worker)<br/>+ daily steps, last week re-pulled"]
         D3W --> D3T["Append any tape measurements<br/>waist/hip, dedup on date<br/>(docs/TAPE_SPEC.md)"]
         D3T --> D4["Targeted edits to index.html<br/>(TODAY bump, data appends, goals,<br/>PT session date into PT_BANK,<br/>arm tags on split-arm lifts)"]
         D4 --> D5["Checks: scripts/validate.js<br/>+ scripts/smoke.js (real browser)"]
@@ -48,7 +48,7 @@ flowchart TD
     V3 --> MERGE{"Pawel reviews<br/>and merges"}
     MERGE --> LIVE
 
-    NOTION[("Notion — Gym Hub<br/>Training Logs / Running Log / InBody DB<br/>(the narrative record)")] <--> D2
+    NOTION[("Notion — Gym Hub<br/>Training Logs / InBody DB<br/>(the narrative record)")] <--> D2
 
     MONTH["📅 First session on or after the 1st"] --> CLOSE
 
@@ -82,7 +82,7 @@ flowchart TD
   14 days against the 14 before (tape: 28-day blocks, as it is weekly), with a noise threshold computed from the series' own scatter
   — is the number to answer from. See [`docs/BLOCK_COMPARISON.md`](docs/BLOCK_COMPARISON.md).
 - **This repo** is the rendered dashboard and the system of record for how updates work.
-- **Two tracks.** Data (session rows, runs, scans, weigh-ins, `TODAY`, monthly goals cards, PT bank dates) goes
+- **Two tracks.** Data (session rows, daily steps, scans, weigh-ins, `TODAY`, monthly goals cards, PT bank dates) goes
   straight to `main` — a gym session is never held up by a review. Anything touching
   renderers, scripts, or docs goes via a branch and a PR that Pawel merges. Full boundary
   in [`CLAUDE.md`](CLAUDE.md) → Two-track publishing.
@@ -99,12 +99,12 @@ flowchart TD
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | The dashboard (Training / InBody / Withings / Running tabs) |
-| `workflows.html` | Visual "how to update" guide — gym session, scan, run, month rollover — live at [/workflows.html](https://sldl145.github.io/training-dashboard/workflows.html) |
+| `index.html` | The dashboard (Training / InBody / Withings / Walking tabs) |
+| `workflows.html` | Visual "how to update" guide — gym session, weigh-in, steps, scan, month rollover — live at [/workflows.html](https://sldl145.github.io/training-dashboard/workflows.html) |
 | `CLAUDE.md` | Session contract: workflow, house rules, conventions |
 | `docs/GYM_DASHBOARD_INSTRUCTIONS.md` | Full operating manual (Hevy mapping, data rules, goals, graveyard) |
 | `docs/DEBRIEF.md` | Post-session conversation guide + Notion journal formats |
-| `docs/RUNNING_TAB_SPEC.md` | Running tab spec (data model, layout, charts) |
+| `docs/WALKING_TAB_SPEC.md` | Walking tab spec (`steps[]`, `STEP_GOALS`, ingestion rule, what the tab shows) |
 | `docs/WITHINGS_SPEC.md` | Withings weigh-in spec (Worker API, `weighins[]` schema, ingestion rule, Withings tab rendering) |
 | `docs/DEPLOYMENT.md` | Hosting, publishing rules, troubleshooting |
 | `scripts/validate.js` | Data consistency + syntax + button wiring + TODAY freshness — must exit 0 |
