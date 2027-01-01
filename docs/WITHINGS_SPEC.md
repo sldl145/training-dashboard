@@ -37,9 +37,11 @@ refreshes them itself. It stores no readings. Source to be committed under
 `infra/withings-mcp/` (Implementation, step 0).
 
 - Base URL: `https://withings-mcp.paul-rucki.workers.dev`
-- Auth: header `Authorization: Bearer $WITHINGS_TOKEN`
+- Auth: header `Authorization: Bearer $WITHINGS_TOKEN` - header only; the Worker does not
+  accept the token in the URL (since 01/2027)
 - `GET /status` - connection health; `refresh_token_days_left_est` < 30 means Pawel must
-  re-run `/auth` in a browser (yearly chore; the preflight surfaces it).
+  re-run `/auth` in a browser (yearly chore; the preflight surfaces it). `/auth` asks for the
+  shared secret in a form before it goes on to Withings.
 - `GET /api/measures?start=YYYY-MM-DD&end=YYYY-MM-DD` - all measurement rows, newest first,
   one row per weigh-in (the Worker merges Withings' split groups on timestamp).
   `?days=N` is the alternative to `start`/`end`. Dates are Copenhagen-local.
@@ -250,5 +252,6 @@ compare them as if they were one.
 write a note interpreting a step that coincides with one.
 
 Yearly: when preflight says the refresh token is < 30 days from expiry, tell Pawel to open
-`https://withings-mcp.paul-rucki.workers.dev/auth` in a browser once.
+`https://withings-mcp.paul-rucki.workers.dev/auth` in a browser once, paste the shared
+secret (the `WITHINGS_TOKEN` value) into the form, and approve on the Withings page.
 ```

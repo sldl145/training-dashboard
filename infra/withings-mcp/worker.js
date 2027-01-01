@@ -2,7 +2,8 @@
  * withings-mcp - Cloudflare Worker
  *
  * Routes
- *   GET  /auth       start Withings OAuth (open once a year in a browser)
+ *   GET  /auth       shows a one-field form asking for the shared secret (writes nothing)
+ *   POST /auth       secret correct -> start Withings OAuth (re-authorise in a browser)
  *   GET  /callback   Withings redirects here; exchanges code, stores tokens in KV
  *   GET  /status            token health
  *   GET  /api/measures      all scale/BP/temp/etc. measurements, newest first
@@ -10,8 +11,9 @@
  *   GET  /api/sleep         nightly sleep summaries
  *   GET  /api/all           the three above in one call
  *   POST /mcp               MCP Streamable-HTTP endpoint
- *   Protected routes take the token as "Authorization: Bearer <t>" or as the last path
- *   segment (/api/all/<t>). Query: ?days=N (default 30) or ?start=YYYY-MM-DD&end=YYYY-MM-DD
+ *   Protected routes take the token as "Authorization: Bearer <t>" - header only. The token
+ *   is never accepted in the URL: URLs are logged, headers and form bodies are not.
+ *   Query: ?days=N (default 30) or ?start=YYYY-MM-DD&end=YYYY-MM-DD (Copenhagen-local days)
  *
  * Bindings / secrets
  *   env.TOKENS                  KV namespace
@@ -40,8 +42,8 @@ const MEAS = {
   226: "basal_metabolic_rate_kcal", 227: "metabolic_age_y",
 };
 const SEGMENTAL = new Set([173, 174, 175]);
-// Body Scan segment positions. Trunk is unambiguous; left/right assignment to be confirmed
-// against the Withings app once - see docs/WITHINGS_SPEC.md in the dashboard repo.
+// Body Scan segment positions. Left/right confirmed against the Withings app on 05/09/2026 -
+// see docs/WITHINGS_SPEC.md in the dashboard repo.
 const SEGMENT = { 2: "left_arm", 3: "right_arm", 10: "left_leg", 11: "right_leg", 12: "trunk" };
 
 // ---------- helpers ----------
@@ -52,20 +54,60 @@ const json = (obj, status = 200, extra = {}) =>
 
 const redirectUri = (req) => new URL(req.url).origin + "/callback";
 
-const authed = (req, env) =>
-  req.headers.get("authorization") === `Bearer ${env.MCP_TOKEN}`;
+// Compare two strings without stopping at the first differing character, so the time taken
+// says nothing about how much of a guess was right. Both sides are hashed first, which also
+// hides the length.
+async function sameSecret(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || !b) return false;
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  const x = new Uint8Array(ha), y = new Uint8Array(hb);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
+const authed = (req, env) => {
+  const h = req.headers.get("authorization") ?? "";
+  return h.startsWith("Bearer ") ? sameSecret(h.slice(7), env.MCP_TOKEN) : Promise.resolve(false);
+};
+
+const html = (body, status = 200) =>
+  new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>withings-mcp</title><body style="font:16px system-ui;max-width:28rem;margin:3rem auto;padding:0 1rem">${body}</body>`, {
+    status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+
+const AUTH_FORM = (msg = "") => `<h1 style="font-size:1.2rem">Re-authorise Withings</h1>
+${msg ? `<p style="color:#b00020">${msg}</p>` : ""}
+<p>Paste the shared secret (the value of <code>WITHINGS_TOKEN</code> / <code>MCP_TOKEN</code>), then approve on the Withings page that follows.</p>
+<form method="post" action="/auth">
+<input type="password" name="token" autocomplete="off" required style="width:100%;padding:.5rem;font:inherit;box-sizing:border-box">
+<p><button style="padding:.5rem 1rem;font:inherit">Continue to Withings</button></p></form>`;
 
 const iso = (unix) =>
   new Date(unix * 1000).toLocaleString("sv-SE", { timeZone: TZ }).replace(" ", "T");
 
 const ymd = (d) => d.toLocaleDateString("sv-SE", { timeZone: TZ }); // YYYY-MM-DD
 
+// A wall-clock time in TZ ("YYYY-MM-DD" + "HH:MM:SS") as the instant it names. Workers run in
+// UTC, so new Date("YYYY-MM-DDT00:00:00") would be UTC midnight - 1 or 2 hours after the
+// Copenhagen day actually started.
+function zoned(dateStr, timeStr) {
+  const guess = new Date(`${dateStr}T${timeStr}Z`);
+  if (isNaN(guess)) throw new Error(`Bad date "${dateStr}" - use YYYY-MM-DD`);
+  const shown = new Date(guess.toLocaleString("sv-SE", { timeZone: TZ }).replace(" ", "T") + "Z");
+  return new Date(guess.getTime() - (shown.getTime() - guess.getTime()));
+}
+
 function dateRange(args) {
-  // Accepts {days} or {start,end} as YYYY-MM-DD. Default: last 30 days.
+  // Accepts {days} or {start,end} as YYYY-MM-DD, read as days in TZ. Default: last 30 days.
   const now = new Date();
-  let end = args.end ? new Date(args.end + "T23:59:59") : now;
+  let end = args.end ? zoned(args.end, "23:59:59") : now;
   let start = args.start
-    ? new Date(args.start + "T00:00:00")
+    ? zoned(args.start, "00:00:00")
     : new Date(end.getTime() - (args.days ?? 30) * 86400000);
   return { start, end };
 }
@@ -101,21 +143,38 @@ async function saveTokens(env, body) {
   return t;
 }
 
+// Withings replaces the refresh token on every refresh, and the old one stops working. Two
+// requests refreshing at once would therefore have one of them present a dead token. Guard:
+// a failed refresh re-reads KV - if another request has stored a different token pair in the
+// meantime, that refresh won and its access token is used. KV has no locks, so this narrows
+// the window rather than closing it; the worst case is unchanged from before (open /auth once).
+// (No shared in-memory promise: a Worker must not await another request's I/O.)
 async function getAccessToken(env) {
-  let t = await loadTokens(env);
+  const t = await loadTokens(env);
   if (!t) throw new Error("Not authorised. Open /auth in a browser.");
   const now = Math.floor(Date.now() / 1000);
   if (t.expires_at - now > 120) return t.access_token;
-  // refresh (rotates refresh_token - always persist the new one)
-  const body = await withingsPost(env, "/v2/oauth2", {
-    action: "requesttoken",
-    client_id: env.WITHINGS_CLIENT_ID,
-    client_secret: env.WITHINGS_CLIENT_SECRET,
-    grant_type: "refresh_token",
-    refresh_token: t.refresh_token,
-  });
-  t = await saveTokens(env, body);
-  return t.access_token;
+  return refreshTokens(env, t);
+}
+
+async function refreshTokens(env, t) {
+  try {
+    const body = await withingsPost(env, "/v2/oauth2", {
+      action: "requesttoken",
+      client_id: env.WITHINGS_CLIENT_ID,
+      client_secret: env.WITHINGS_CLIENT_SECRET,
+      grant_type: "refresh_token",
+      refresh_token: t.refresh_token,
+    });
+    return (await saveTokens(env, body)).access_token; // always persist the rotated pair
+  } catch (e) {
+    const latest = await loadTokens(env);
+    const now = Math.floor(Date.now() / 1000);
+    if (latest && latest.refresh_token !== t.refresh_token && latest.expires_at - now > 60) {
+      return latest.access_token;
+    }
+    throw e;
+  }
 }
 
 // ---------- Withings data ----------
@@ -332,13 +391,20 @@ export default {
     const url = new URL(req.url);
 
     if (url.pathname === "/auth") {
+      // GET shows the form and touches nothing. Only a POST carrying the shared secret writes
+      // the state nonce and goes on to Withings - so a stranger can neither spend KV writes
+      // nor overwrite the nonce of a sign-in that is in progress.
+      if (req.method !== "POST") return html(AUTH_FORM());
+      let token = "";
+      try { token = String((await req.formData()).get("token") ?? "").trim(); } catch {}
+      if (!(await sameSecret(token, env.MCP_TOKEN))) return html(AUTH_FORM("That secret was not accepted."), 401);
       const state = crypto.randomUUID();
       await env.TOKENS.put("oauth_state", state, { expirationTtl: 600 });
       const q = new URLSearchParams({
         response_type: "code", client_id: env.WITHINGS_CLIENT_ID, scope: SCOPES,
         redirect_uri: redirectUri(req), state,
       });
-      return Response.redirect(`${AUTH_URL}?${q}`, 302);
+      return Response.redirect(`${AUTH_URL}?${q}`, 303);
     }
 
     if (url.pathname === "/callback") {
@@ -363,19 +429,18 @@ export default {
       }
     }
 
-    // Protected routes. Token as "Authorization: Bearer <t>" header OR as final path segment.
-    const m = url.pathname.match(/^\/(status|mcp|api\/(measures|activity|sleep|all))(?:\/([^/]+))?$/);
+    // Protected routes. Token as "Authorization: Bearer <t>" header only - never in the URL.
+    const m = url.pathname.match(/^\/(status|mcp|api\/(measures|activity|sleep|all))$/);
     if (m) {
-      const pathToken = m[3] ? decodeURIComponent(m[3]) : null;
-      if (!(authed(req, env) || pathToken === env.MCP_TOKEN)) return json({ error: "unauthorised" }, 401);
+      if (!(await authed(req, env))) return json({ error: "unauthorised" }, 401);
       const route = m[1];
       if (route === "status") return json(await status(env));
       if (route === "mcp") return handleMcp(req, env);
       // REST (GET): ?days=N or ?start=YYYY-MM-DD&end=YYYY-MM-DD
       const q = Object.fromEntries(url.searchParams);
       const args = { days: q.days ? +q.days : undefined, start: q.start, end: q.end };
-      const range = dateRange(args);
       try {
+        const range = dateRange(args);
         if (route === "api/measures") return json(await getMeasures(env, range, q.raw === "1"));
         if (route === "api/activity") return json(await getActivity(env, range));
         if (route === "api/sleep") return json(await getSleep(env, range));
