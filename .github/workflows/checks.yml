@@ -26,8 +26,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      # package-lock.json is not committed (see .gitignore), so `npm ci` and the npm cache
+      # are not available; a plain install of the one dev dependency is enough.
+      - run: npm install --no-audit --no-fund
       - name: Data validation (scripts/validate.js)
         run: node scripts/validate.js
       - name: Install headless Chromium for the smoke test
