@@ -338,53 +338,50 @@
   }
 
   /* ========== WALKING TAB STYLES ========== */
-  /* Replaced the Running tab on 01/2027 (Pawel's call). Motivation first: goal rings,
-     streaks, then trends. Greens only - the rest of the page keeps blue for lifting. */
+  /* Replaced the Running tab in 01/2027 (Pawel's call). Same look as the other tabs: white
+     cards, the page's blue accent for the data, green only where a goal was hit. */
   .walk-hero {
-    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
-    border-radius: 14px;
-    padding: 26px 30px;
-    color: #fff;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow-lg);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 30px;
+    gap: 32px;
     align-items: center;
   }
-  .walk-ring { position: relative; width: 176px; height: 176px; }
+  .walk-ring { position: relative; width: 168px; height: 168px; }
   .walk-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .walk-ring .ring-bg { fill: none; stroke: rgba(255,255,255,0.18); }
-  .walk-ring .ring-fg { fill: none; stroke: #fff; stroke-linecap: round; }
-  .walk-ring .ring-fg.hit { stroke: #bbf7d0; }
+  .walk-ring .ring-bg, .walk-day .ring-bg { fill: none; stroke: var(--border); }
+  .walk-ring .ring-fg, .walk-day .ring-fg { fill: none; stroke: var(--accent); stroke-linecap: round; }
+  .walk-ring .ring-fg.hit, .walk-day .ring-fg.hit { stroke: var(--green); }
   .walk-ring .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .walk-ring .ring-steps { font-size: 2em; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .walk-ring .ring-sub { font-size: 0.72em; opacity: 0.85; margin-top: 5px; }
-  .walk-hero-side h2 { font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.85; margin-bottom: 4px; }
-  .walk-hero-side .headline { font-size: 1.55em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 4px; }
-  .walk-hero-side .subline { font-size: 0.86em; opacity: 0.88; margin-bottom: 16px; }
-  .walk-week { display: grid; grid-template-columns: repeat(7, minmax(0, 68px)); gap: 12px; }
+  .walk-ring .ring-steps { font-size: 1.9em; font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .walk-ring .ring-sub { font-size: 0.72em; color: var(--muted); margin-top: 5px; }
+  .walk-hero-side h2 { font-size: 0.68em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 4px; }
+  .walk-hero-side .headline { font-size: 1.45em; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 4px; }
+  .walk-hero-side .subline { font-size: 0.84em; color: var(--muted); margin-bottom: 16px; }
+  .walk-pill { display: inline-block; font-size: 0.5em; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #dcfce7; color: #166534; vertical-align: middle; margin-left: 8px; letter-spacing: 0.2px; }
+  .walk-week { display: grid; grid-template-columns: repeat(7, minmax(0, 64px)); gap: 12px; }
   .walk-day { text-align: center; font-size: 0.68em; font-weight: 600; letter-spacing: 0.3px; }
   .walk-day svg { width: 100%; height: auto; display: block; transform: rotate(-90deg); margin-bottom: 4px; }
-  .walk-day .ring-bg { fill: none; stroke: rgba(255,255,255,0.18); }
-  .walk-day .ring-fg { fill: none; stroke: #fff; stroke-linecap: round; }
-  .walk-day .ring-fg.hit { stroke: #bbf7d0; }
-  .walk-day.future { opacity: 0.45; }
-  .walk-day.today .day-name { text-decoration: underline; text-underline-offset: 3px; }
-  .walk-day .day-val { opacity: 0.8; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .walk-note { color: var(--muted); font-size: 0.74em; margin: -6px 0 18px; }
-  .stat-card.walk-streak .value { color: #059669; }
+  .walk-day.future { opacity: 0.4; }
+  .walk-day.today .day-name { color: var(--accent); }
+  .walk-day .day-val { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .walk-note { color: var(--muted); font-size: 0.74em; margin: 0 0 18px; }
   .walk-heat-card { margin-top: 16px; }
   .walk-heat-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
   .walk-heat { display: grid; grid-auto-flow: column; grid-template-rows: 16px repeat(7, 15px); grid-auto-columns: 15px; grid-template-columns: 30px; gap: 3px; font-size: 0.62em; color: var(--muted); width: max-content; }
   .walk-heat .hm-month { white-space: nowrap; overflow: visible; line-height: 16px; }
   .walk-heat .hm-dow { padding-right: 4px; line-height: 15px; text-align: right; width: 26px; }
   .walk-heat .hm { border-radius: 3px; background: #eceae4; }
-  .walk-heat .hm.l1 { background: #d1fae5; }
-  .walk-heat .hm.l2 { background: #86efac; }
-  .walk-heat .hm.l3 { background: #34d399; }
-  .walk-heat .hm.l4 { background: #059669; }
-  .walk-heat .hm.l5 { background: #064e3b; }
+  .walk-heat .hm.l1 { background: #e0e7ff; }
+  .walk-heat .hm.l2 { background: #bfdbfe; }
+  .walk-heat .hm.l3 { background: #7fb0f5; }
+  .walk-heat .hm.l4 { background: #2563eb; }
+  .walk-heat .hm.l5 { background: #1e3a8a; }
   .walk-heat .hm.none { background: transparent; border: 1px dashed var(--border); }
   .walk-heat .hm.pad { background: transparent; }
   .walk-heat-key { display: flex; align-items: center; gap: 5px; font-size: 0.7em; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
@@ -698,7 +695,7 @@
     body { padding: 14px; }
     .tab-button { padding: 10px 14px; font-size: 0.78em; letter-spacing: 0.3px; }
     .summary-row { grid-template-columns: repeat(2, 1fr); }
-    .walk-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 22px 16px; gap: 18px; }
+    .walk-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 20px 14px; gap: 16px; }
     .walk-week { gap: 6px; justify-content: center; }
     .goals-grid { grid-template-columns: 1fr; }
     .table-section table { font-size: 0.75em; }
@@ -739,9 +736,13 @@
 
 <!-- Walking Tab -->
 <div id="walking" class="tab-content">
+  <div style="margin-bottom: 16px;">
+    <h2 style="font-size: 1.2em; font-weight: 700; margin-bottom: 4px;">Walking</h2>
+    <p id="walk-sub" style="color: var(--muted); font-size: 0.85em;"></p>
+  </div>
   <div id="walk-hero"></div>
   <div class="walk-note" id="walk-note"></div>
-  <div class="summary-row" id="walk-summary"></div>
+  <div class="inbody-kpi-grid" id="walk-summary"></div>
   <div class="chart-grid" id="walk-charts"></div>
   <div id="walk-heat"></div>
 </div>
@@ -3339,8 +3340,9 @@ function buildWalk() {
     }).join("");
 
     let headline;
-    if (st.cur >= 2) headline = `${st.cur} days in a row at goal`;
-    else if (pct >= 1) headline = `Goal hit on ${DOW[dow(last.d)]} ${ddmm(last.d)}`;
+    const pill = `<span class="walk-pill">goal hit</span>`;
+    if (st.cur >= 2) headline = `${st.cur} days in a row at goal${pill}`;
+    else if (pct >= 1) headline = `${DOW[dow(last.d)]} ${ddmm(last.d)}: ${fmt(last.s - g)} over${pill}`;
     else if (g) headline = `${fmt(g - last.s)} short on ${DOW[dow(last.d)]} ${ddmm(last.d)}`;
     else headline = `${fmt(last.s)} steps on ${ddmm(last.d)}`;
 
@@ -3370,8 +3372,10 @@ function buildWalk() {
 
     const ys = yardstick();
     const unset = done.some(r => STEP_GOALS[r.d.slice(0, 7)] == null);
+    document.getElementById("walk-sub").textContent =
+      `Pawel - daily steps from Withings - ${done.length} days, ${ddmmyyyy(done[0].d)} to ${ddmmyyyy(last.d)}`;
     document.getElementById("walk-note").textContent =
-      `Steps come from Withings and update when a session pulls them - last full day ${ddmmyyyy(last.d)}.` +
+      `Updates when a session pulls from Withings, so today is never complete here.` +
       (ys && unset ? ` Months without a goal of their own are measured against the current goal of ${fmt(ys)}.` : "");
   }
 
@@ -3390,24 +3394,27 @@ function buildWalk() {
     const delta = a7 != null && p7 != null ? a7 - p7 : null;
 
     const cards = [
-      { cls: "walk-streak", label: "Current streak", value: st.cur + (st.cur === 1 ? " day" : " days"), change: st.cur ? "at or above goal" : "starts with the next goal day" },
-      { label: "Best streak", value: st.best + (st.best === 1 ? " day" : " days"), change: st.bestEnd ? "ended " + ddmmyyyy(st.bestEnd) : "" },
-      { label: "7-day average", value: a7 != null ? fmt(a7) : "-",
-        change: delta != null ? `<span class="change ${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : "-"}${fmt(Math.abs(delta))} vs the week before</span>` : "" },
-      { label: MON[+month.slice(5) - 1] + " so far", value: mRows.length ? mHits + " / " + mRows.length : "-", change: mRows.length ? "days at goal &middot; avg " + fmt(avg(mRows)) : "no full day yet" },
-      { label: "Best day", value: fmt(bestDay.s), change: ddmmyyyy(bestDay.d) },
-      { label: "Distance walked", value: fmt(km) + " km", change: "since " + ddmmyyyy(done[0].d) },
+      { label: "Current streak", value: st.cur, unit: st.cur === 1 ? "day" : "days", sub: st.cur ? "at or above goal" : "starts with the next goal day" },
+      { label: "Best streak", value: st.best, unit: st.best === 1 ? "day" : "days", sub: st.bestEnd ? "ended " + ddmmyyyy(st.bestEnd) : "" },
+      { label: "7-day average", value: a7 != null ? fmt(a7) : "-", unit: "",
+        change: delta != null ? { cls: delta >= 0 ? "positive" : "negative", text: (delta >= 0 ? "&#9650; +" : "&#9660; -") + fmt(Math.abs(delta)) } : null,
+        sub: delta != null ? "vs the 7 days before" : "" },
+      { label: MON[+month.slice(5) - 1] + " so far", value: mRows.length ? mHits + " / " + mRows.length : "-", unit: mRows.length ? "days at goal" : "", sub: mRows.length ? "average " + fmt(avg(mRows)) + " a day" : "no full day yet" },
+      { label: "Best day", value: fmt(bestDay.s), unit: "", sub: ddmmyyyy(bestDay.d) },
+      { label: "Distance walked", value: fmt(km), unit: "km", sub: "since " + ddmmyyyy(done[0].d) },
     ];
     el.innerHTML = cards.map(c => `
-    <div class="stat-card${c.cls ? " " + c.cls : ""}">
-      <div class="label">${c.label}</div>
-      <div class="value">${c.value}</div>
-      <div class="change">${c.change}</div>
+    <div class="inbody-kpi-card">
+      <div class="inbody-kpi-label">${c.label}</div>
+      <div class="inbody-kpi-value">${c.value}${c.unit ? ' <span style="font-size:14px;color:var(--muted)">' + c.unit + '</span>' : ''}</div>
+      ${c.change ? `<div class="inbody-kpi-change ${c.change.cls}">${c.change.text}</div>` : ""}
+      <div class="inbody-kpi-sub">${c.sub}</div>
     </div>`).join("");
   }
 
-  const GREEN = "#059669", GREEN_SOFT = "#a7f3d0", GREY = "#d6d3cd", INK = "#064e3b";
-  const barColour = (r) => { const g = goalFor(r.d); return g == null ? GREEN_SOFT : r.s >= g ? GREEN : r.s >= 0.7 * g ? GREEN_SOFT : GREY; };
+  // Blue is the page's data colour; the darker the bar, the closer to goal.
+  const BLUE = "#2563eb", BLUE_SOFT = "#bfdbfe", GREY = "#dedbd5", INK = "#1a1a1a";
+  const barColour = (r) => { const g = goalFor(r.d); return g == null ? BLUE_SOFT : r.s >= g ? BLUE : r.s >= 0.7 * g ? BLUE_SOFT : GREY; };
   const kTick = (v) => v >= 1000 ? (v / 1000) + "k" : v;
 
   function card(container, id, title, meta) {
@@ -3429,12 +3436,12 @@ function buildWalk() {
       const w = done.filter(x => x.d > addDays(r.d, -7) && x.d <= r.d);
       return w.length >= 4 ? Math.round(avg(w)) : null;
     });
-    new Chart(card(container, "walkDailyChart", "Daily steps", "Last 60 full days - dark green = goal hit, light = within 30% of it. Line = 7-day average."), {
+    new Chart(card(container, "walkDailyChart", "Daily steps", "Last 60 full days - dark blue = goal hit, light blue = within 30% of it. Line = 7-day average."), {
       data: {
         labels: recent.map(r => ddmm(r.d)),
         datasets: [
           { type: "line", label: "7-day average", data: roll, borderColor: INK, borderWidth: 2, pointRadius: 0, tension: 0.3, spanGaps: true, order: 1 },
-          { type: "line", label: "Goal", data: recent.map(r => goalFor(r.d)), borderColor: "#f59e0b", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, stepped: true, order: 2 },
+          { type: "line", label: "Goal", data: recent.map(r => goalFor(r.d)), borderColor: "#ea580c", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, stepped: true, order: 2 },
           { type: "bar", label: "Steps", data: recent.map(r => r.s), backgroundColor: recent.map(barColour), borderRadius: 3, order: 3 },
         ],
       },
@@ -3452,12 +3459,12 @@ function buildWalk() {
     const weeks = new Map();
     done.forEach(r => { const k = mondayOf(r.d); (weeks.get(k) || weeks.set(k, []).get(k)).push(r); });
     const wk = [...weeks.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1);
-    new Chart(card(container, "walkWeeklyChart", "Weekly average", "Average steps per day, week by week (Mon-Sun). Dark green = the week averaged at or above goal. Hover a bar for days at goal."), {
+    new Chart(card(container, "walkWeeklyChart", "Weekly average", "Average steps per day, week by week (Mon-Sun). Dark blue = the week averaged at or above goal. Hover a bar for days at goal."), {
       type: "bar",
       data: {
         labels: wk.map(([k]) => ddmm(k)),
         datasets: [{ label: "Avg steps/day", data: wk.map(([, rows]) => Math.round(avg(rows))),
-          backgroundColor: wk.map(([k, rows]) => { const g = goalFor(k); return g != null && avg(rows) >= g ? GREEN : GREEN_SOFT; }), borderRadius: 3 }],
+          backgroundColor: wk.map(([k, rows]) => { const g = goalFor(k); return g != null && avg(rows) >= g ? BLUE : BLUE_SOFT; }), borderRadius: 3 }],
       },
       options: {
         responsive: true,
@@ -3479,8 +3486,8 @@ function buildWalk() {
         labels: mo.map(([k]) => MON[+k.slice(5) - 1] + " " + k.slice(2, 4)),
         datasets: [
           { type: "line", label: "Days at goal (%)", data: mo.map(([, rows]) => Math.round(100 * rows.filter(hit).length / rows.length)),
-            borderColor: "#f59e0b", backgroundColor: "#f59e0b", borderWidth: 2, pointRadius: 4, tension: 0.2, yAxisID: "y1", order: 1 },
-          { type: "bar", label: "Avg steps/day", data: mo.map(([, rows]) => Math.round(avg(rows))), backgroundColor: GREEN, borderRadius: 4, yAxisID: "y", order: 2 },
+            borderColor: "#ea580c", backgroundColor: "#ea580c", borderWidth: 2, pointRadius: 4, tension: 0.2, yAxisID: "y1", order: 1 },
+          { type: "bar", label: "Avg steps/day", data: mo.map(([, rows]) => Math.round(avg(rows))), backgroundColor: BLUE, borderRadius: 4, yAxisID: "y", order: 2 },
         ],
       },
       options: {
@@ -3503,7 +3510,7 @@ function buildWalk() {
       data: {
         labels: DOW,
         datasets: [{ label: "Avg steps", data: byDow.map(rows => rows.length ? Math.round(avg(rows)) : 0),
-          backgroundColor: byDow.map(rows => { const g = yardstick(); return g != null && rows.length && avg(rows) >= g ? GREEN : GREEN_SOFT; }), borderRadius: 4 }],
+          backgroundColor: byDow.map(rows => { const g = yardstick(); return g != null && rows.length && avg(rows) >= g ? BLUE : BLUE_SOFT; }), borderRadius: 4 }],
       },
       options: {
         responsive: true,
@@ -3540,10 +3547,10 @@ function buildWalk() {
       <div class="meta">One square per day, one column per week. The darker the square, the closer to - or further past - the goal.</div>
       <div class="walk-heat-scroll"><div class="walk-heat">${cells}</div></div>
       <div class="walk-heat-key">Less
-        <i style="background:#d1fae5"></i><i style="background:#86efac"></i><i style="background:#34d399"></i>
-        <i style="background:#059669"></i><i style="background:#064e3b"></i> More
-        &nbsp;&middot;&nbsp; <i style="background:#059669"></i> goal hit
-        &nbsp;&middot;&nbsp; <i style="background:#064e3b"></i> a third over
+        <i style="background:#e0e7ff"></i><i style="background:#bfdbfe"></i><i style="background:#7fb0f5"></i>
+        <i style="background:#2563eb"></i><i style="background:#1e3a8a"></i> More
+        &nbsp;&middot;&nbsp; <i style="background:#2563eb"></i> goal hit
+        &nbsp;&middot;&nbsp; <i style="background:#1e3a8a"></i> a third over
         &nbsp;&middot;&nbsp; <i style="border:1px dashed var(--border)"></i> no data
       </div>
     </div>`;

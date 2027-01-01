@@ -202,7 +202,7 @@ function findChromium() {
     const q = (sel) => document.querySelectorAll('#walking ' + sel).length;
     if (q('.walk-hero .walk-ring svg') !== 1) out.push('Walking: goal ring missing from the hero');
     if (q('.walk-week .walk-day') !== 7) out.push('Walking: week strip does not show 7 days');
-    if (q('#walk-summary .stat-card') < 6) out.push('Walking: expected 6 stat cards');
+    if (q('#walk-summary .inbody-kpi-card') < 6) out.push('Walking: expected 6 stat cards');
     const done = steps.filter(r => r.d < TODAY).length;
     if (q('.walk-heat .hm:not(.pad):not(.none)') !== done)
       out.push(`Walking: heatmap shows ${q('.walk-heat .hm:not(.pad):not(.none)')} days, steps[] has ${done} full days`);
