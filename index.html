@@ -2276,7 +2276,7 @@ const graveyard = {
 
 // ========== HELPERS ==========
 // TODAY is the ONLY date constant to update each session. Everything else derives from it.
-const TODAY = "2027-01-01";
+const TODAY = "2027-01-02";
 
 // Derived automatically - do not edit these.
 function shiftDate(iso, days) {
@@ -3271,7 +3271,7 @@ const steps = [
   { d: "2026-12-29", s: 18263, km: 15.46, act: 137 },
   { d: "2026-12-30", s: 19862, km: 15.54, act: 207 },
   { d: "2026-12-31", s: 15735, km: 13.39, act: 129 },
-  { d: "2027-01-01", s: 128, km: 0.1, act: 0 },
+  { d: "2027-01-01", s: 16585, km: 13.47, act: 177 },
 ];
 
 function buildWalk() {
@@ -4252,11 +4252,20 @@ const weighins = [
   { dt: "2027-01-01T08:06:26", algo: 218300672,
     kg: 77.78, fatPct: 13.31, fatKg: 10.35, ffmKg: 67.43, muscleKg: 64.15,
     boneKg: 3.28, waterKg: 45.76, ecwKg: 16.94, icwKg: 28.82,
-    vfi: 2.5, bmr: 1938, metAge: 38, hr: 92, nhs: 76.4, pwv: 6.6, vascAge: 43,
+    vfi: 2.5, bmr: 1938, metAge: 38, hr: 92, nhs: 76.4, pwv: 6.58, vascAge: 43,
     seg: {
       ffm:    {"trunk":35.83,"lLeg":11.52,"rLeg":11.7,"lArm":4.23,"rArm":4.15},
       fat:    {"trunk":6.25,"lLeg":1.74,"rLeg":1.6,"lArm":0.37,"rArm":0.39},
       muscle: {"trunk":34.17,"lLeg":10.83,"rLeg":10.87,"lArm":4.19,"rArm":4.09}
+    }, note: null },
+  { dt: "2027-01-02T06:48:49", algo: 218300672,
+    kg: 77.52, fatPct: 14.09, fatKg: 10.92, ffmKg: 66.6, muscleKg: 63.35,
+    boneKg: 3.25, waterKg: 45.81, ecwKg: 16.81, icwKg: 29.01,
+    vfi: 2.6, bmr: 1913, metAge: 39, hr: 102, nhs: 74.5, pwv: 6.52, vascAge: 42.8,
+    seg: {
+      ffm:    {"trunk":35.67,"lLeg":11.42,"rLeg":11.42,"lArm":4.11,"rArm":3.98},
+      fat:    {"trunk":6.49,"lLeg":1.8,"rLeg":1.82,"lArm":0.41,"rArm":0.4},
+      muscle: {"trunk":33.92,"lLeg":10.74,"rLeg":10.68,"lArm":4.04,"rArm":3.97}
     }, note: null },
 ];
 
